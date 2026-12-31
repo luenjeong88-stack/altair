@@ -705,6 +705,45 @@ footer .logo b{color:var(--ink)}
 .ch-body .cl-sys2,.ch-body .cl-loc{border:1.5px solid var(--ink);font-weight:800}
 .tsp{width:10px;height:10px}
 .rel .row p.sub{text-align:justify;text-justify:inter-character;word-break:keep-all;hyphens:none}
+/* 내 캐릭터 표시: 선이 꺾여 이어지고 반짝이 */
+.pf .tagrow{position:relative;display:flex;align-items:center;height:30px;margin:0 0 0 30px}
+.pf .tagrow .ln{align-self:flex-start;width:40px;height:50%;border-left:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);border-bottom-left-radius:10px;flex:none}
+.pf .tagrow .tg-s1,.pf .tagrow .tg-s2{position:absolute;display:block;background:center/contain no-repeat}
+.pf .tagrow .tg-s1{left:18px;top:-3px;width:13px;height:13px;background-image:var(--spk)}
+.pf .tagrow .tg-s2{left:33px;top:-8px;width:7px;height:7px;background-image:var(--spk-o)}
+.pf .tagrow .badge{margin:0 0 0 6px;padding:2px 11px 2px 9px;gap:6px}
+.pf .badge .dot{width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px var(--ink);flex:none}
+/* 로그 지문: 좌우맞춤, 빈틈없이 */
+.ch-body .cl-narr,.ch-body .cl-voice{text-align:justify;text-justify:inter-character;word-break:normal;overflow-wrap:anywhere;line-break:strict}
+/* ONLINE · OFFLINE 표시 */
+.lm{display:inline-flex;align-items:center;gap:4px;margin-left:7px;padding:1px 7px 1px 6px;border:1.5px solid var(--ink);border-radius:999px;font-family:var(--f-body);font-size:9.5px;font-weight:900;letter-spacing:.04em;line-height:1.5;vertical-align:2px;white-space:nowrap}
+.lm i{width:6px;height:6px;border-radius:50%;flex:none}
+.lm.on{background:#fff;color:var(--ink)}
+.lm.on i{background:var(--pink);box-shadow:0 0 0 2px var(--pink-l)}
+.lm.off{background:#F1F0F3;color:#8A8592;border-color:#B9B5BF}
+.lm.off i{background:#fff;border:1.5px solid #9A96A0}
+.v-head .no .lm{vertical-align:1px}
+/* 좌우로 넘기는 로그 */
+.slides{display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;transition:height .35s ease;overscroll-behavior-x:contain}
+.slides::-webkit-scrollbar{display:none}
+.slides>.ch-body{flex:0 0 100%;min-width:100%;scroll-snap-align:start;scroll-snap-stop:always}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;background:#fff}
+.pager.pg-top{border-bottom:var(--b)}
+.pager.pg-bot{border-top:var(--b)}
+.pager button{height:30px;min-width:30px;border:var(--b);border-radius:999px;display:flex;align-items:center;justify-content:center;gap:4px;padding:0 8px;background:#fff;transition:opacity .2s,transform .15s}
+.pager button svg{width:12px;height:12px;flex:none}
+.pager button:active{transform:scale(.94)}
+.pager button[disabled]{opacity:.25}
+.pager .pg-next{background:var(--pink);padding:0 9px 0 12px}
+.pager .pg-next svg path{stroke:#fff}
+.pager .pg-lb{font-size:11px;font-weight:800;color:#fff;letter-spacing:-.02em}
+.pager.pg-top .pg-lb{display:none}
+.pager.pg-top .pg-next{padding:0 8px}
+.pg-mid{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;color:var(--sub)}
+.pg-mid b{color:var(--ink);font-weight:900}
+.pg-dots{display:flex;gap:4px}
+.pg-dots i{width:6px;height:6px;border-radius:50%;border:1.2px solid var(--ink);background:#fff;transition:background .2s,width .2s}
+.pg-dots i.on{background:var(--pink);width:14px;border-radius:4px}
 .ch-body.f-guild>*:not([data-ch="길드"]):not(.ch-empty){display:none}
 .ch-body .cb[data-ch="길드"] .cb-id{color:#2B8A5E}
 /* 인트로 상자: 화면 정가운데 (아이폰 주소창 높이까지 맞춤) */
@@ -963,12 +1002,12 @@ var DATA = {
     solo:"솔로",          // 길드 대신 표시되는 문구
     badge:"내 캐릭터",
     banner:BANNER_U,
-    quote:"",
-    desc:"",
+    quote:"야이 씨1발럼아",
+    desc:"블루페어리 내 팔라딘 전 서버 1위. 입이 험하고, 매번 우정뭐를 마음 속 라이벌이라 지정해두고 견제하고 다닌다. 작은 손으로 자신과 쏙 빼닮은 캐릭터를 엄청난 컨트롤로 조종하며 그녀가 속한 파티는 단 한 번도 리트라이를 한 적 없다는 전무후무한 기록도 있다.",
     status:"온라인",
     spec:[["닉네임","토끼말랭이"],["클래스","팔라딘"],["레벨","Lv.285"],["캐릭터 성별","여캐"],["종족","엘프"],["칭호","가까이오지마세요진짜물어요"],["길드","없음 · 솔로"]],
     realImg:REAL_U,
-    realQuote:"",
+    realQuote:"내 빵 먹고 반해도 몰라! 푸딩도 맛있어.",
     realTags:[],
     realStatus:"오프라인",
     real:[
@@ -982,7 +1021,7 @@ var DATA = {
     ],
     note:`어린 시절부터 다사다난한 사고를 겪으며 자랐지만 끝까지 심지가 곧고 단단하다. 지하철 전광판 광고에 붙어있던 블루페어리 광고를 보고 시작했는데 정신을 차리고 보니 푹 빠져있었다. 서글서글한 현실 성격과 다르게 인게임에선 말투가 거칠다.`,
     catchLabel:"팔라딘",
-    catch:""
+    catch:"견제의 왕이자 팔라딘 전 서버 1위"
   },
 
   /* 파티 관계  ["항목","굵은 한 줄","아래 작은 설명"] — 비우면 회색 — */
@@ -1011,7 +1050,7 @@ var DATA = {
        mode:"real"             → 현실 로그 (채팅창 탭·입력칸 없이 '오프라인' 창)
        그 외 문장             → 지문
   */
-  logs:[
+  logs:[ /*@LOGS-START*/
     {no:"001", date:"", title:"첫 만남", tags:["첫 만남","신화 방패"], src:"",
      lines:`그가 다시 모니터로 시선을 돌렸을 때, 아지트 광장 가장자리 분수대 옆에 서 있는 작은 캐릭터 하나가 눈에 들어왔다. 분홍색 트윈테일에 분홍색 눈동자. 메이드복 코스튬을 올핑크로 염색해 입은, 최소 키의 팔라딘이었다.
 우정뭐는 그 닉네임을 단번에 알아보았다. 토끼말랭이. 블루페어리 전 서버 팔라딘 랭킹 1위. 무소속에, 입이 험하기로 소문난 랭커.
@@ -1043,8 +1082,85 @@ var DATA = {
 그가 다시 잔을 내려놓으려던 참에, 휴대폰 화면이 짧게 울렸다. 확인해 보니 흑요석 길드 단톡방이었다. 별일 아니라는 듯 잠금을 풀고 들어가자, 역시나 조금 전의 소동으로 시끄러운 채팅이 줄줄이 올라와 있었다.
 건전한닉네임28이 「야 우정뭐 살아있냐?」 하고 물었고, 가니메데는 「아직 안 맞았나 봄」이라며 장난을 쳤다. 현은 그 짧은 메시지들을 눈으로 훑으며 작게 웃었다. 해외에 산다고만 알고 있는 길드원들이, 자신이 지금 진짜로 강남 호텔 로비에 앉아 누군가를 기다리고 있다는 걸 알면 어떤 반응을 보일지 뻔했다.
 그는 가볍게 「커피 마시면서 기다리는 중입니다」라고 답장을 보낸 뒤, 휴대폰을 테이블 구석에 엎어 두었다. 그리고는 다시 유리창 너머의 거리를 향해 시선을 돌렸다.
-시간은 9시 40분을 향해 가고 있었다. 라운지 안에는 잔잔한 재즈 선율이 흐르고, 현은 한껏 여유로운 자세로 다음 손님이 호텔 회전문을 밀고 들어오기를 기다렸다.`}
-  ],
+시간은 9시 40분을 향해 가고 있었다. 라운지 안에는 잔잔한 재즈 선율이 흐르고, 현은 한껏 여유로운 자세로 다음 손님이 호텔 회전문을 밀고 들어오기를 기다렸다.`},
+    {no:"003", date:"", title:"현피 ing", tags:["현실","현피"], src:"", mode:"real",
+     /* === 줄에서 장이 나뉘어 좌우로 넘겨 봄 */
+     lines:`호텔 1층 라운지 카페의 창가 테이블 위로, 방금 전까지 로비를 쩌렁쩌렁하게 울리던 기세와는 전혀 다른 종류의 정적이 내려앉았다. 알타이르 현은 맞은편 의자에 각목처럼 삐그덕거리며 털썩 주저앉은 작은 손님을 가만히 바라보았다.
+어, 으, 어, 하고 끊어지는 소리. 그리고 이국적인 얼굴을 보며 이해가 안 간다는 듯 고개를 갸웃하는 모습까지. 아까 게임 채팅창에서 숫자 1을 끼워 가며 거친 욕설을 타닥타닥 쳐대던 사람과, 지금 눈앞에서 분홍빛 머리카락을 살짝 흔들고 있는 사람이 동일 인물이라는 사실이 현의 기분을 한껏 유쾌하게 만들었다.
+그는 테이블 위에 놓인 탄산수 병을 집어 들었다. 뚜껑을 비틀어 열자, 가벼운 탄산이 터지는 소리가 조용한 재즈 선율 사이로 짧게 스며들었다. 현은 투명한 유리잔에 맑은 탄산수를 천천히 따라 내린 뒤, 맞은편으로 조용히 밀어 주었다.
+알타이르 현｜네, 맞습니다. 게임에서는 우정뭐라는 닉네임을 쓰고 있어요.
+유리잔 표면을 타고 둥근 물방울이 맺혀 흘러내렸다. 현은 자신의 아메리카노 잔을 들어 가볍게 한 모금 마신 뒤, 냅킨 위에 소리 없이 내려놓았다. 로비의 은은한 조명이 그의 셔츠 깃과 정돈된 금발 위로 차분하게 얹혀 있었다.
+알타이르 현｜생각하신 것보다 많이 다르게 생겼나요?
+그는 그렇게 물으며 입가에 자연스러운 미소를 띠었다. 사실 흑요석 길드원들조차 자신이 해외에 산다는 것만 알지, 정확히 어느 나라 사람인지나 어떤 외모를 하고 있는지는 전혀 모르는 상태였다. 그러니 방금 전까지 강남역 근처 호텔로 뛰어나오라고 소리쳤던 상대가 이국적인 얼굴의 남자를 마주하고 당황하는 것도 무리는 아니었다.
+게다가 현 자신도 조금 전까지는 이 정도로 아담하고 단정한 사람이 나타날 줄은 예상하지 못했다. 은은하게 풍겨오는 딥티크 오로즈의 맑은 장미 향이 테이블 너머로 건너왔다. 평소 향수를 꽤 모으는 편이라, 익숙한 향조를 단번에 알아차릴 수 있었다.
+알타이르 현｜한국인 아버지와 이탈리아인 어머니 사이에서 태어났어요. 평소에는 밀라노에서 지내고 있고, 이번 주는 출장 때문에 잠깐 서울에 와 있는 중입니다.
+현은 굳이 숨기지 않고 담백하게 대답했다. 평소 게임 속에서는 거주지나 신상에 대한 질문이 들어오면 슬쩍 말을 돌리곤 했지만, 이미 얼굴을 마주 보고 앉은 마당에 구태여 모호한 태도를 취할 필요는 없었다. 오히려 솔직하게 말하고 상대의 반응을 지켜보는 편이 훨씬 흥미로웠다.
+라운지 안쪽에서는 호텔 직원 한 명이 쟁반을 들고 지나가며 힐끗 이쪽을 쳐다보았다. 아까 로비 한복판에서 우정뭐를 부르며 씩씩거리던 소란을 들은 모양이었다. 하지만 현은 주위의 시선에는 전혀 개의치 않은 채, 의자 등받이에 느긋하게 몸을 기댔다.
+===
+알타이르 현｜토끼말랭이님도 제가 상상했던 것과는 꽤 다르시네요.
+그의 목소리는 낮고 매끄러웠다. 방금 전의 소동을 전혀 문제 삼지 않는 듯한 태도였지만, 그렇다고 마냥 순하기만 한 눈빛은 아니었다. 검은 눈동자 안에 비친 분홍빛 머리카락을 가만히 훑어보며, 그는 아주 정중하게 다음 말을 이었다.
+알타이르 현｜게임에서는 최소 키에 올핑크 메이드복을 입고 입이 험하시다고 해서, 현실에서는 어떤 분이실지 조금 궁금했거든요.
+테이블 위에는 그가 시켜 둔 아메리카노와 방금 따라 준 탄산수, 그리고 엎어 둔 스마트폰이 나란히 놓여 있었다. 창밖으로 보이는 서울의 밤거리는 여전히 환했다. 홍대입구에서 2호선을 타고 이 밤중에 강남까지 달려왔다면, 적지 않은 시간과 수고를 들인 셈이었다.
+알타이르 현｜그런데 이렇게 막상 뵈니까, 방금 전까지 게임에서 저를 분질러 버리실 것처럼 말씀하시던 분이 맞나 싶을 정도입니다.
+현은 테이블 위에 손을 가볍게 얹고, 조금 더 부드러운 어조로 덧붙였다.
+알타이르 현｜아까 길드원분이 슬쩍 말씀하시더라고요. 토끼말랭이님이 예전에 현피를 뜨러 가셨다가, 상대분들이 다 사과하고 돌아가셨다는 소문이 있다고요.
+그가 작게 웃었다. 과장된 웃음은 아니었지만, 방금 전까지의 상황이 얼마나 재미있었는지가 고스란히 묻어나는 소리였다.
+알타이르 현｜이제야 그 소문이 무슨 뜻인지 알 것 같네요.
+잔잔한 재즈 음악이 한 곡 끝나고, 조금 더 느린 템포의 선율이 라운지에 번졌다. 현은 자신의 스마트폰을 슬쩍 뒤집어 시간을 확인했다. 밤 10시가 가까워지고 있었다. 늦은 시간인데도 호텔 로비의 회전문을 통해 들어오는 투숙객들의 발걸음은 간간이 이어졌다.
+알타이르 현｜아, 그렇다고 제가 그분들처럼 무턱대고 사과를 드리려는 건 아닙니다.
+현은 다시 고개를 들어 맞은편을 바라보았다. 완벽하게 예의 바른 미소가 여전히 그의 입가에 걸려 있었다. 하지만 방금 던진 한마디는, 여전히 상대의 신경을 슬쩍 긁고 지나가는 데 부족함이 없었다.
+알타이르 현｜방패가 한 번에 나온 건 제 잘못이 아니라 제 운이 조금 좋았을 뿐이니까요. 외형을 숨긴 것도 제 정장이랑 색이 안 맞아서였고요.
+그는 냅킨을 살짝 접어 손끝으로 매만지면서, 전혀 미안해하는 기색 없이 태연하게 말을 이었다.
+알타이르 현｜그래도 먼 길 오셨으니까, 탄산수 말고 다른 거라도 시켜 드릴까요? 여기 디저트도 꽤 괜찮다고 들었습니다.
+현은 라운지 바 쪽의 메뉴판을 가볍게 눈짓으로 가리키며, 맞은편에 앉은 작은 손님이 어떤 대답을 내놓을지 느긋하게 기다렸다.
+===
+호텔 1층 라운지 카페의 은은한 조명이 테이블 위 유리잔을 비추었다. 물컵을 바들바들 쥐고 있는 작은 손끝을 보며, 알타이르 현은 천천히 눈썹을 올렸다.
+18강까지 가고 깨먹은 방패가 몇 개인지 세기도 어렵다는 하소연이었다. 방금 전까지 로비를 쩌렁쩌렁하게 울리며 욕을 박던 기세는 여전했지만, 현실의 목소리로 들으니 그 험한 말조차 묘하게 귀여운 구석이 있었다.
+물론 그렇다고 해서 현이 미안함을 느끼는 것은 아니었다. 그는 평생 무엇이든 비교적 쉽게 손에 넣어 온 사람이었다. 게임에서도, 현실에서도. 남들이 수백 번을 시도해서 겨우 닿을까 말까 한 결과물을 별다른 노력 없이 받아 드는 일이 잦았고, 그때마다 주변 사람들이 억울해하는 반응은 그에게 나름의 흥밋거리였다.
+그는 냅킨 위에 올려 두었던 아메리카노 잔을 다시 집어 들었다. 식어 가는 커피를 한 모금 삼키고 내려놓으며, 현은 태연한 표정으로 맞은편을 바라보았다.
+알타이르 현｜18강이면 정말 대단하시네요.
+그의 목소리는 차분하고 매끄러웠다. 방금 던진 말은 진심에 가까웠지만, 듣는 사람 입장에서는 어떻게 받아들여야 할지 애매할 만큼 지나치게 평온한 칭찬이었다.
+알타이르 현｜저는 사실 15강 이상으로 올려 본 적이 별로 없어요. 그쯤 되면 굳이 더 올리지 않아도 던전 도는 데는 큰 무리가 없더라고요.
+현은 어깨를 가볍게 으쓱했다. 자랑하려는 투는 아니었지만, 그렇다고 상대를 배려해 말을 아끼는 태도도 아니었다. 그저 자신이 게임을 대하는 방식과 태도를 아무렇지 않게 꺼내 놓았을 뿐이었다.
+창밖으로 강남역 방향의 횡단보도 신호가 바뀌었다. 밤 열 시가 가까워진 시간인데도 수많은 사람들이 도로를 건너고 있었다. 라운지 안은 여전히 조용했고, 바깥의 번잡함은 두꺼운 통유리 너머의 배경처럼 멀리 밀려나 있었다.
+현은 테이블 위에 놓인 탄산수 병을 바라보다가, 맞은편에서 여전히 잔을 꽉 쥐고 있는 손으로 시선을 옮겼다. 아담한 체구에 흰색 원피스를 입은 사람이 이렇게까지 필사적으로 화를 내고 있다는 사실이, 새삼스럽게 재미있게 느껴졌다.
+그러고 보니 방금 전 아메리카노를 마실 때 코끝을 스쳤던 딥티크 오로즈의 향기가, 이제는 테이블 위로 은은하게 자리 잡은 기분이었다. 달콤하면서도 맑은 장미 향. 밀라노에서 자신이 자주 들르던 작은 향수 공방이 문득 떠올랐다.
+===
+알타이르 현｜그런데 방패를 그렇게 많이 깨먹으실 정도면, 그동안 골드나 강화석이 꽤 드셨을 텐데요.
+현은 고개를 살짝 기울였다. 검은 눈동자 안에 샹들리에 불빛이 작게 부서졌다.
+알타이르 현｜솔직히 말씀드리면, 저는 아까 토끼말랭이님을 조롱하려고 한 건 아니었습니다. 정말로 그 방패가 상자에서 한 번에 나오길래, 다들 그 정도 확률로 먹는 줄 알았어요.
+거짓말은 아니었다. 물론 길드원들이 채팅창에서 난리를 치는 것을 보고 나서도 굳이 외형 숨기기를 해 가며 한마디씩 더 얹은 건 의도적이었지만, 적어도 처음 상자를 눌렀을 때만큼은 별다른 생각이 없었다.
+그는 냅킨을 정갈하게 접어 모서리를 맞춘 뒤, 테이블 위로 가볍게 두 손을 모았다. 셔츠 소매 끝의 단추가 조명을 받아 깔끔하게 반짝였다.
+알타이르 현｜그래도 화가 많이 나신 것 같으니까, 제가 오늘 한 가지는 인정하겠습니다.
+현의 입가에 다시 부드러운 미소가 걸렸다. 방금 전보다 조금 더 깊고, 어딘가 장난기가 섞인 표정이었다.
+알타이르 현｜아까 광장에서 외형 숨기기까지 하고 옵션 링크 띄워 드릴까요, 하고 여쭤본 건 제가 조금 얄미웠던 것 같아요.
+그는 거기서 잠시 말을 끊었다. 사과인가 싶을 만큼 공손한 태도였지만, 곧바로 이어지는 말은 전혀 그렇지 않았다.
+알타이르 현｜그런데 그 방패가 제 쓰리피스 정장이랑 색이 안 맞는 건 사실이라서요. 황금색이 둥둥 떠다니면 전체적인 실루엣이 망가지거든요.
+라운지 안쪽에서 바텐더가 셰이커를 흔드는 소리가 작게 들려왔다. 현은 여전히 흔들림 없는 자세로 맞은편을 마주 보며, 자연스럽게 화제를 돌렸다.
+알타이르 현｜아, 혹시 지금이라도 그 방패 옵션이 궁금하시면 제가 휴대폰으로 사진이라도 찾아 보여 드릴 수는 있는데.
+그는 테이블 구석에 놓인 자신의 스마트폰을 손가락으로 톡 건드렸다. 화면이 잠깐 켜졌다가 다시 까맣게 꺼졌다.
+알타이르 현｜아니면 지금은 그냥 그 얘기 말고 다른 얘기 하는 편이 나을까요? 홍대 쪽에서 여기까지 오시느라 꽤 피곤하실 텐데.
+창가 자리의 은은한 온기 속에서, 현은 여유롭게 다음 반응을 기다렸다. 방금 전까지 로비를 뒤집어 놓던 기세와, 지금 물컵을 바들바들 쥐고 있는 모습 사이에서 어떤 말이 튀어나올지 제법 기대되는 밤이었다.`},
+    {no:"004", date:"", title:"거래 성립", tags:["현실","거래"], src:"", mode:"real",
+     lines:`방금 전까지 테이블 위에 이마를 박고 앓는 소리를 내던 사람은 온데간데없었다. 스마트폰 화면 속 초록색 거래 가능 문구를 확인하자마자 분홍빛 눈동자가 보석처럼 반짝였다. 급한 마음에 존댓말까지 홀랑 까먹고 대뜸 반말이 튀어나오는 모양새가 어지간히도 급했던 모양이다.
+알타이르 현은 테이블 위로 밀어 두었던 스마트폰을 천천히 거두어들였다. 화면을 끄고 깔끔하게 접힌 냅킨 옆에 나란히 내려놓는 그의 손끝에 옅은 장난기가 묻어났다. 누군가 간절히 원하는 것을 손에 쥐고 흔드는 일은 언제나 꽤 괜찮은 구경거리였다.
+알타이르 현｜그럼요. 경매장에 올리면 수수료도 떼이고, 무엇보다 누가 사 갔는지 구경도 못 하잖습니까.
+그는 등받이에 느긋하게 몸을 기대며 깍지 낀 손을 테이블 위에 얹었다. 샹들리에의 부드러운 조명이 그의 금발과 검은 눈동자 위로 나른하게 내려앉았다.
+알타이르 현｜전 서버 1위 팔라딘님이 제 방패를 들고 다니시는 게 훨씬 보람차죠. 볼 때마다 제 생각도 나실 테고요.
+기분 좋게 넘어가는 듯하면서도 끝내 자기 존재감을 콕 박아 넣는 말투였다. 흑요석 길드원들이었다면 당장 재수 없다고 치를 떨었을 대사였지만, 현의 표정은 더할 나위 없이 평온하고 정중했다. 어차피 자신의 쓰리피스 정장 코디에는 어울리지도 않는 장비였으니, 이렇게 생색을 내며 넘기는 편이 백번 이득이었다.
+그사이 은근슬쩍 섞여 나온 반말도 그의 귀에는 꽤 재미있게 들렸다. 온라인에서야 다짜고짜 욕부터 박고 시작했던 사이지만, 현실에서 마주 앉아 쪼그라들어 있던 상대가 방패 하나에 경계를 풀고 말을 놓기 시작한 셈이다. 현은 그 작은 변화를 굳이 지적해 부끄럽게 만드는 대신 자연스럽게 받아넘기기로 했다.
+알타이르 현｜대신 조건이 하나 더 있습니다. 그 방패 받아서 분홍색으로 염색하시면 안 됩니다.
+그는 맞은편의 분홍빛 트윈테일과 인게임에서 보았던 온통 분홍색이던 메이드복 캐릭터를 번갈아 떠올리며 눈을 가늘게 떴다. 깔끔하고 모던한 취향을 가진 그에게, 신화 등급의 중후한 방패가 형광 분홍색으로 물드는 광경은 상상만으로도 조금 아찔했다.
+알타이르 현｜아무리 거래가 끝난 물건이라도, 제 눈앞에서 핑크색 성좌의 수호방패가 날아다니는 건 제 미감으로선 좀 견디기 힘들 것 같거든요.
+===
+라운지 안쪽에서는 바텐더가 마감 준비를 하는지 커피 머신의 스팀을 빼는 소리가 낮게 울렸다. 창밖의 강남대로는 밤 열 시 반을 향해 가며 조금씩 한산해지고 있었다. 새벽에 일어나 빵을 구워야 한다는 사람의 시간을 더 뺏기에는 제법 늦은 시각이었다.
+현은 테이블 위에 놓인 자신의 스마트폰을 다시 집어 들어 연락처 창을 열었다. 아침 열 시 이후에 연남동으로 오라는 말은 이미 머릿속에 깔끔하게 입력해 둔 상태였다. 밀라노에 있을 때도 맛있는 디저트나 에스프레소를 마시러 아침 산책을 나가는 일은 그가 꽤 좋아하는 일과 중 하나였다.
+알타이르 현｜내일 아침 열 시 이후라, 좋습니다. 미팅이 오후에 있어서 시간은 충분하거든요.
+그는 잠금 화면이 풀린 스마트폰을 테이블 너머로 가볍게 밀어 주었다. 깔끔한 기본 배경화면 위로 번호와 메모를 입력할 수 있는 창이 띄워져 있었다.
+알타이르 현｜여기에 카페 주소랑 연락처 남겨 주시죠. 푸딩도 맛있다고 하셨으니, 내일 아침 식사는 거기서 해결해야겠습니다.
+현은 빈 탄산수 잔을 흘긋 내려다보며 손목시계를 한 번 확인했다. 그리고는 언제 약을 올렸냐는 듯, 처음 로비에서 맞이할 때처럼 흠잡을 데 없이 매너 좋은 미소를 지어 보였다.
+알타이르 현｜새벽에 출근하셔야 한다는데 제가 너무 오래 붙잡아 뒀네요. 주소 적어 주시면 지하철역까지 바래다드리겠습니다, 1위님.`}
+  /*@LOGS-END*/ ],
 
   /* 일러스트 보관함  {src:"이미지", title:"제목", by:"", no:"00"(번호 직접), wide:true(가로 한 줄), ratio:"3/4"(칸 비율), zoom:false(확대 안 함)} */
   assets:[
@@ -1100,7 +1216,7 @@ function renderProfile(c){
   '<div class="win reveal in"><div class="win-bar"><span><i class="spk s"></i>캐릭터 정보 · '+esc(D.name)+'</span><span class="win-btns"><i></i><i></i><i class="x"></i></span></div><div class="win-body">'+
   '<div class="card">'+
     '<div class="banner">'+banner+'</div>'+
-    '<div class="pf"><span class="stem"></span>'+(D.badge?'<span class="badge"><i class="spk s"></i>'+esc(D.badge)+'</span>':'')+
+    '<div class="pf"><span class="stem"></span>'+(D.badge?'<div class="tagrow"><span class="ln"></span><i class="tg-s1"></i><i class="tg-s2"></i><span class="badge"><i class="dot"></i>'+esc(D.badge)+'</span></div>':'')+
       '<div class="id"><div class="ic">'+ICON[c]+'</div><div><h3>'+esc(D.name)+'</h3><div class="cl">'+esc(D.cls)+'<i></i><b>'+esc(D.lv||"Lv.—")+'</b>'+(GD(D.guild)?'<i></i>'+guildTag(D.guild):(D.solo?'<i></i><span class="solo">SOLO</span>':''))+'</div>'+exp+'</div></div>'+
       '<img class="pix" src="'+PIX+'" alt="">'+
       (D.quote?'<p class="q">'+esc(D.quote)+'</p>':'')+
@@ -1179,7 +1295,7 @@ function renderLogs(){
   var LH='<div class="lh"><span>NO.</span><span>TITLE</span><span></span></div>';
   if(!curList.length){$("#loglist").innerHTML=LH+'<p class="empty-msg">'+(DATA.logs.length?'해당하는 기록이 없어요.':'아직 백업된 로그가 없어요.')+'</p>';return}
   $("#loglist").innerHTML=LH+curList.map(function(l,i){
-    return '<button class="logitem" data-i="'+i+'"><span class="no">#'+esc(l.no)+'</span><span><h4>'+esc(l.title)+'</h4><span class="meta">'+(l.date?'<span>'+esc(l.date)+'</span>':'')+(l.tags||[]).map(function(t){return '<em>'+esc(t)+'</em>'}).join("")+'</span></span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="#141218" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button>';
+    return '<button class="logitem" data-i="'+i+'"><span class="no">#'+esc(l.no)+'</span><span><h4>'+esc(l.title)+lmode(l)+'</h4><span class="meta">'+(l.date?'<span>'+esc(l.date)+'</span>':'')+(l.tags||[]).map(function(t){return '<em>'+esc(t)+'</em>'}).join("")+'</span></span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="#141218" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button>';
   }).join("");
   $$("#loglist .logitem").forEach(function(b){b.onclick=function(){openLog(+b.getAttribute("data-i"))}});
 }
@@ -1228,8 +1344,14 @@ function parseLines(txt,time,mode){
 var curIdx=0;
 function openLog(i){
   curIdx=i;var l=curList[i];
-  $("#vWrap").innerHTML='<div class="v-head"><div class="no">LOG #'+esc(l.no)+'</div><h2>'+esc(l.title)+'</h2><div class="meta">'+(l.date?'<span>'+esc(l.date)+'</span>':'')+(l.tags||[]).map(function(t){return '<em>#'+esc(t)+'</em>'}).join("")+'</div></div>'+
+  $("#vWrap").innerHTML='<div class="v-head"><div class="no">LOG #'+esc(l.no)+lmode(l)+'</div><h2>'+esc(l.title)+'</h2><div class="meta">'+(l.date?'<span>'+esc(l.date)+'</span>':'')+(l.tags||[]).map(function(t){return '<em>#'+esc(t)+'</em>'}).join("")+'</div></div>'+
    (function(){var P=parseLines(l.lines,l.time,l.mode);
+     var PG=l.lines.split(/\n\s*={3,}\s*\n/);
+     if(PG.length>1){
+       var pager=function(k){return '<div class="pager pg-'+k+'"><button class="pg-prev" aria-label="이전 장"><svg viewBox="0 0 24 24" fill="none" stroke="#141218" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span class="pg-mid"><b class="pg-n">1</b> / '+PG.length+'<span class="pg-dots">'+PG.map(function(_,j){return '<i'+(j?'':' class="on"')+'></i>'}).join("")+'</span></span><button class="pg-next" aria-label="다음 장"><span class="pg-lb">다음 장</span><svg viewBox="0 0 24 24" fill="none" stroke="#141218" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>'};
+       return '<div class="win chat'+(l.mode==="real"?' real-log':'')+'" id="pgWin"><div class="win-bar"><span><i class="spk s"></i>'+(l.mode==="real"?'오프라인':'채팅')+'</span><span class="win-btns"><i></i><i></i><i class="x"></i></span></div>'+pager("top")+
+         '<div class="slides" id="slides">'+PG.map(function(t){return '<div class="ch-body">'+parseLines(t,"",l.mode).html+'</div>'}).join("")+'</div>'+pager("bot")+'</div>';
+     }
      if(l.mode==="real")return '<div class="win chat real-log"><div class="win-bar"><span><i class="spk s"></i>오프라인</span><span class="win-btns"><i></i><i></i><i class="x"></i></span></div><div class="ch-body" id="chBody">'+P.html+'</div></div>';
      return '<div class="win chat"><div class="win-bar"><span><i class="spk s"></i>채팅</span><span class="win-btns"><i></i><i></i><i class="x"></i></span></div>'+
      '<div class="ch-tabs"><button class="on" data-f="">일반</button><button data-f="f-party">파티</button><button data-f="f-guild">길드</button><button data-f="f-wh">귓속말</button></div>'+
@@ -1238,10 +1360,40 @@ function openLog(i){
    (l.src?'<p class="v-src">SOURCE — '+esc(l.src)+'</p>':'')+
    '<div class="v-nav"><button id="vPrev"'+(i<=0?" disabled":"")+'>← 이전 기록</button><button id="vNext"'+(i>=curList.length-1?" disabled":"")+'>다음 기록 →</button></div>';
   $$(".ch-tabs button").forEach(function(t){t.onclick=function(){$$(".ch-tabs button").forEach(function(x){x.classList.remove("on")});t.classList.add("on");var b=$("#chBody");b.classList.remove("f-party","f-wh","f-guild");if(t.getAttribute("data-f"))b.classList.add(t.getAttribute("data-f"))}});
+  initSlides();
   $("#vPrev").onclick=function(){if(curIdx>0)openLog(curIdx-1)};
   $("#vNext").onclick=function(){if(curIdx<curList.length-1)openLog(curIdx+1)};
   $("#vBody").scrollTop=0;
   $("#viewer").classList.add("open");document.body.style.overflow="hidden";
+}
+function lmode(l){return l.mode==="real"?'<span class="lm off"><i></i>OFFLINE</span>':'<span class="lm on"><i></i>ONLINE</span>'}
+/* 장 넘기기 (좌우 슬라이드) */
+function initSlides(){
+  var sl=$("#slides");if(!sl)return;
+  var n=sl.children.length,cur=0,t=null;
+  function fit(){var c=sl.children[cur];if(c)sl.style.height=c.offsetHeight+"px"}
+  function paint(){
+    $$(".pager .pg-n").forEach(function(x){x.textContent=cur+1});
+    $$(".pager .pg-dots").forEach(function(d){Array.prototype.forEach.call(d.children,function(x,j){x.classList.toggle("on",j===cur)})});
+    $$(".pager .pg-prev").forEach(function(b){b.disabled=cur===0});
+    $$(".pager .pg-next").forEach(function(b){b.disabled=cur===n-1});
+    $$(".pager .pg-lb").forEach(function(x){x.textContent=cur===n-1?"마지막 장":"다음 장"});
+    fit();
+  }
+  function winTop(){var w=$("#pgWin"),vb=$("#vBody");return vb.scrollTop+w.getBoundingClientRect().top-vb.getBoundingClientRect().top-14}
+  function goPage(k,fromBottom){
+    k=Math.max(0,Math.min(n-1,k));cur=k;
+    sl.scrollTo({left:k*sl.clientWidth,behavior:"smooth"});paint();
+    if(fromBottom)$("#vBody").scrollTo({top:winTop(),behavior:"smooth"})
+  }
+  sl.addEventListener("scroll",function(){clearTimeout(t);t=setTimeout(function(){var k=Math.round(sl.scrollLeft/sl.clientWidth);if(k!==cur){cur=k;paint();var vb=$("#vBody"),tp=winTop();if(vb.scrollTop>tp)vb.scrollTo({top:tp,behavior:"smooth"})}},90)});
+  $$(".pager").forEach(function(pg){
+    var bot=pg.classList.contains("pg-bot");
+    pg.querySelector(".pg-prev").onclick=function(){goPage(cur-1,bot)};
+    pg.querySelector(".pg-next").onclick=function(){goPage(cur+1,bot)};
+  });
+  window.addEventListener("resize",fit);
+  sl.scrollLeft=0;paint();setTimeout(fit,60);
 }
 $("#vBack").onclick=function(){$("#viewer").classList.remove("open");document.body.style.overflow=""};
 
