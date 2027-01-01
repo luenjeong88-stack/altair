@@ -228,6 +228,19 @@ input[type=file]{display:none}
 .thm label.pick i{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--ink);background:conic-gradient(#ff5c9d,#ffc233,#2fc4a0,#4fa8ff,#9b7bff,#ff5c9d)}
 .thm label.pick.on{border-style:solid;box-shadow:0 0 0 1.5px var(--ink)}
 .thm input[type=color]{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;border:0;padding:0}
+.rt{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rt>span{font-size:11px;font-weight:900;color:var(--sub)}
+.seg.sm{flex:1;min-width:220px}
+.seg.sm button{min-height:32px;font-size:12px}
+#capStage{width:432px}
+.capimg.sh{width:432px}
+.capimg.sh.r45{height:540px;display:flex;flex-direction:column;overflow:hidden;padding:20px 18px 14px}
+.capimg.sh.r45 .v-head{flex:none;margin-bottom:12px}
+.capimg.sh.r45 .cap-h2{flex:none}
+.capimg.sh.r45 .win{flex:1;min-height:0;display:flex;flex-direction:column}
+.capimg.sh.r45 .win-bar{flex:none}
+.capimg.sh.r45 .ch-body{flex:1;min-height:0;overflow:hidden}
+.capimg.sh.r45 .cap-more,.capimg.sh.r45 .cap-f{flex:none}
 .steps{margin:0;padding-left:18px;font-size:12.5px;line-height:1.75;color:#3B3842}
 .steps b{font-weight:900}
 .li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:6px;align-items:center;padding:9px 0;border-bottom:1px solid var(--hair)}
@@ -394,6 +407,8 @@ details.vic summary small{font-size:11px;font-weight:800;color:var(--sub);margin
 
   <section class="card">
     <h2><b>3</b>미리보기<button class="btn sm pk" id="capBtn" style="margin-left:auto">이미지로 저장</button></h2>
+    <div class="rt"><span>이미지 비율</span><div class="seg sm" id="capRatio"><button data-r="45">4:5 카드로 나누기</button><button data-r="long">길게 이어서</button></div></div>
+    <p class="hint" style="margin:6px 0 10px">4:5는 1080×1350 크기로, 길면 알아서 여러 장으로 나눠요. 트위터·인스타에 올리기 좋아요.</p>
     <div class="pv-wrap" id="pv"></div>
   </section>
 </div>
@@ -774,47 +789,88 @@ $("#copyBtn").onclick=function(){var t=$("#codeOut");t.focus();t.select();var ok
   else{try{ok=document.execCommand("copy")}catch(e){}toast(ok?"복사했어요":"길게 눌러 복사해 주세요")}};
 
 var GH={};
-/* 로그를 이미지로 저장 (긴 로그는 여러 장으로 나눔) */
+/* 로그를 이미지로 저장 — 배포용: 4:5 카드로 나누기 / 긴 이미지 */
 var H2C_SRC=["https://cdn.jsdelivr.net/npm/html2canvas-pro@1.5.8/dist/html2canvas-pro.min.js","https://unpkg.com/html2canvas-pro@1.5.8/dist/html2canvas-pro.min.js"];
 function loadH2C(){return new Promise(function(ok,no){if(window.html2canvas)return ok();var i=0;(function next(){if(i>=H2C_SRC.length)return no();var sc=document.createElement("script");sc.src=H2C_SRC[i++];sc.onload=ok;sc.onerror=function(){sc.remove();next()};document.head.appendChild(sc)})()})}
 function capClose(){$("#capModal").classList.remove("open");$("#cmList").innerHTML=""}
+var CAP_RATIO="45";
+try{CAP_RATIO=localStorage.getItem("bf-log-maker-ratio")||"45"}catch(e){}
+function paintRatio(){$$("#capRatio button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-r")===CAP_RATIO)})}
+$("#capRatio").onclick=function(e){var b=e.target.closest("button");if(!b)return;CAP_RATIO=b.getAttribute("data-r");try{localStorage.setItem("bf-log-maker-ratio",CAP_RATIO)}catch(x){}paintRatio()};
+paintRatio();
 function capLog(){
   var l=cur();if(!l.lines){toast("내용이 비어 있어요");return}
-  var real=l.mode==="real",stage=$("#capStage"),M=$("#capModal");
+  var real=l.mode==="real",stage=$("#capStage"),M=$("#capModal"),R45=CAP_RATIO==="45";
   $("#cmList").innerHTML="";$("#cmMsg").textContent="이미지 만드는 중…";M.classList.add("open");
   var bar=function(t){return '<div class="win-bar"><span><i class="spk s"></i>'+t+'</span><span class="win-btns"><i></i><i></i><i class="x"></i></span></div>'};
-  var PG=l.lines.split(/\n\s*={3,}\s*\n/),parts=[];
-  PG.forEach(function(t,k){if(PG.length>1)parts.push('<p class="cap-pg">'+(k+1)+'장</p>');
-    var tmp=document.createElement("div");tmp.innerHTML=parseLines(t,PG.length>1?"":l.time,l.mode).html;
-    Array.prototype.forEach.call(tmp.children,function(c){parts.push(c.outerHTML)})});
-  /* 1) 줄마다 높이 재기 */
-  stage.innerHTML='<div class="capimg"><div class="win chat'+(real?' real-log':'')+'">'+bar("")+'<div class="ch-body" id="capMeasure">'+parts.join("")+'</div></div></div>';
-  var kids=$("#capMeasure").children,H=[];
-  for(var i=0;i<kids.length;i++){var a=kids[i].getBoundingClientRect().top,b=i<kids.length-1?kids[i+1].getBoundingClientRect().top:kids[i].getBoundingClientRect().bottom+5;H.push(b-a)}
-  /* 2) 한 장에 약 1900px씩 나누기 */
-  var MAX=1900,chunks=[[]],h=0;
-  parts.forEach(function(p,i){if(h+H[i]>MAX&&chunks[chunks.length-1].length){chunks.push([]);h=0}chunks[chunks.length-1].push(p);h+=H[i]});
-  var N=chunks.length,head='<div class="v-head"><div class="no">LOG #'+esc(l.no)+lm(l)+'</div><h2>'+esc(l.title)+'</h2><div class="meta">'+(l.date?'<span>'+esc(l.date)+'</span>':'')+(l.tags||[]).map(function(t){return '<em>#'+esc(t)+'</em>'}).join("")+'</div></div>';
-  var html=chunks.map(function(c,k){
-    return '<div class="capimg">'+(k===0?head:'<p class="cap-h2">LOG #'+esc(l.no)+' <b>'+esc(l.title)+'</b></p>')+
-      '<div class="win chat'+(real?' real-log':'')+'">'+bar(real?'오프라인':'채팅')+'<div class="ch-body">'+c.join("")+'</div></div>'+
-      (k<N-1?'<p class="cap-more">다음 이미지에 이어져요 ('+(k+1)+' / '+N+')</p>':'')+
-      '<div class="cap-f"><span>'+esc([DATA.u.name,DATA.m.name].filter(Boolean).join(" × ")||"LOG")+'</span><span><b>BLUE FAIRY</b>'+(N>1?' · '+(k+1)+'/'+N:'')+'</span></div></div>'});
-  stage.innerHTML=html.join("");
-  var boxes=stage.querySelectorAll(".capimg"),out=[],k=0;
+  var winOpen='<div class="win chat'+(real?' real-log':'')+'">';
+  var pair=[DATA.u.name,DATA.m.name].filter(Boolean).join(" × ")||"LOG";
+  var noTxt=l.no?(l.no?'LOG #'+esc(l.no):'LOG'):'LOG';
+  var head='<div class="v-head"><div class="no">'+noTxt+lm(l)+'</div>'+(l.title?'<h2>'+esc(l.title)+'</h2>':'')+((l.date||(l.tags||[]).length)?'<div class="meta">'+(l.date?'<span>'+esc(l.date)+'</span>':'')+(l.tags||[]).map(function(t){return '<em>#'+esc(t)+'</em>'}).join("")+'</div>':'')+'</div>';
+  var head2='<p class="cap-h2">'+noTxt+(l.title?' <b>'+esc(l.title)+'</b>':'')+'</p>';
+  var foot=function(k,N){return (k<N-1?'<p class="cap-more">다음 장에 이어져요 ('+(k+1)+' / '+N+')</p>':'')+'<div class="cap-f"><span>'+esc(pair)+'</span><span><b>BLUE FAIRY</b>'+(N>1?' · '+(k+1)+'/'+N:'')+'</span></div>'};
+  var card=function(k,N,body,first){return '<div class="capimg sh'+(R45?' r45':'')+'">'+(first?head:head2)+winOpen+bar(real?'오프라인':'채팅')+'<div class="ch-body">'+body+'</div></div>'+foot(k,N)+'</div>'};
+
+  /* 1) 블록 모으기 (=== 로 나눈 장 번호도 같이 기억) */
+  var PG=l.lines.split(/\n\s*={3,}\s*\n/).filter(function(t){return t.trim()}),parts=[],pgOf=[],MULTI=PG.length>1;
+  PG.forEach(function(t,k){if(MULTI){parts.push('<p class="cap-pg">'+(k+1)+'장 / '+PG.length+'</p>');pgOf.push(k)}
+    var tmp=document.createElement("div");tmp.innerHTML=parseLines(t,MULTI?"":l.time,l.mode).html;
+    Array.prototype.forEach.call(tmp.children,function(c){parts.push(c.outerHTML);pgOf.push(k)})});
+
+  /* 2) 한 장에 들어갈 본문 높이 재기 (첫 장은 제목이 커서 더 작음) */
+  var CAP1=MULTI?7000:1900,CAP2=CAP1;
+  if(R45){
+    stage.innerHTML=card(0,2,'',true)+card(1,3,'',false);
+    var bs=stage.querySelectorAll(".capimg .ch-body");
+    var pad=function(el){var cs=getComputedStyle(el);return parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)};
+    CAP1=bs[0].clientHeight-pad(bs[0])-4;CAP2=bs[1].clientHeight-pad(bs[1])-4;
+  }
+  function measure(list){
+    stage.innerHTML='<div class="capimg sh">'+winOpen+bar("")+'<div class="ch-body" id="capMeasure">'+list.join("")+'</div></div></div>';
+    var kids=$("#capMeasure").children,H=[],gap=parseFloat(getComputedStyle($("#capMeasure")).rowGap)||0;
+    for(var i=0;i<kids.length;i++)H.push(kids[i].getBoundingClientRect().height+parseFloat(getComputedStyle(kids[i]).marginTop)+parseFloat(getComputedStyle(kids[i]).marginBottom)+gap);
+    return H;
+  }
+  var H=measure(parts);
+  /* 3) 4:5 한 장보다 긴 지문은 문장 단위로 나누기 */
+  if(R45){
+    var lim=Math.min(CAP1,CAP2)*0.96,np=[],npg=[],changed=false;
+    parts.forEach(function(p,i){
+      if(H[i]<=lim){np.push(p);npg.push(pgOf[i]);return}
+      var w=document.createElement("div");w.innerHTML=p;var el=w.firstElementChild;
+      if(!el||el.children.length||!/^(P)$/.test(el.tagName)){np.push(p);npg.push(pgOf[i]);return}
+      var sents=(el.textContent.match(/[^.!?。…]+[.!?。…]+[”"’'」』)]*\s*|[^.!?。…]+$/g)||[el.textContent]);
+      var n=Math.max(2,Math.ceil(H[i]/lim)),per=Math.ceil(sents.length/n);
+      for(var j=0;j<sents.length;j+=per){var c=el.cloneNode(false);c.textContent=sents.slice(j,j+per).join("").trim();np.push(c.outerHTML);npg.push(pgOf[i])}
+      changed=true;
+    });
+    if(changed){parts=np;pgOf=npg;H=measure(parts)}
+  }
+  /* 4) 장 나누기 */
+  /* 장 나누기(===)가 있으면 장이 바뀔 때마다 새 이미지로, 없으면 크기에 맞춰 자름 */
+  var chunks=[],h=0,cc=null,capNow=CAP1;
+  parts.forEach(function(p,i){
+    var newPage=MULTI&&i>0&&pgOf[i]!==pgOf[i-1];
+    if(!cc||newPage||(h+H[i]>capNow&&cc.length)){cc=[];chunks.push(cc);h=0;capNow=chunks.length===1?CAP1:CAP2}
+    cc.push(p);h+=H[i]});
+  var N=chunks.length;
+  stage.innerHTML=chunks.map(function(c,k){return card(k,N,c.join(""),k===0)}).join("");
+  var boxes=stage.querySelectorAll(".capimg"),k=0,SC=R45?2.5:2;
   function one(){
-    if(k>=boxes.length){stage.innerHTML="";$("#cmMsg").innerHTML=N>1?'로그가 길어서 <b>'+N+'장</b>으로 나눴어요. 사진을 길게 눌러 사진 앱에 저장하거나, 저장 버튼을 눌러 주세요.':'사진을 길게 눌러 사진 앱에 저장하거나, 저장 버튼을 눌러 주세요.';return}
+    if(k>=boxes.length){stage.innerHTML="";$("#cmMsg").innerHTML=(N>1?(MULTI?'장 나누기(===) 기준으로 <b>'+N+'장</b>을 만들었어요'+(N>PG.length?' (4:5에 안 들어가는 장은 더 나눴어요)':'')+'. ':(R45?'4:5 카드 <b>'+N+'장</b>으로 나눴어요. ':'로그가 길어서 <b>'+N+'장</b>으로 나눴어요. ')):'')+'사진을 길게 눌러 사진 앱에 저장하거나, 저장 버튼을 눌러 주세요.';return}
     $("#cmMsg").textContent="이미지 만드는 중… ("+(k+1)+" / "+N+")";
-    html2canvas(boxes[k],{scale:2,backgroundColor:"#ffffff",useCORS:true,logging:false}).then(function(cv){
-      var url=cv.toDataURL("image/png"),nm="LOG"+String(l.no).replace(/[^0-9A-Za-z]/g,"")+(N>1?"_"+(k+1):"")+".png";
+    (function(bx){var rr=bx.getBoundingClientRect();return html2canvas(bx,{scale:SC,width:Math.round(rr.width),height:Math.round(rr.height),backgroundColor:"#ffffff",useCORS:true,logging:false})})(boxes[k]).then(function(cv){
+      var url=cv.toDataURL("image/png"),nm="LOG"+(String(l.no||"").replace(/[^0-9A-Za-z]/g,"")||"")+(N>1?"_"+(k+1):"")+".png";
       var d=document.createElement("div");d.className="cm-item";
-      d.innerHTML='<img alt="로그 이미지 '+(k+1)+'"><div class="row"><span>'+(k+1)+' / '+N+'</span><a download="'+nm+'">저장</a></div>';
+      d.innerHTML='<img alt="로그 이미지 '+(k+1)+'"><div class="row"><span>'+(k+1)+' / '+N+(R45?' · 1080×1350':'')+'</span><a download="'+nm+'">저장</a></div>';
       d.querySelector("img").src=url;d.querySelector("a").href=url;$("#cmList").appendChild(d);k++;setTimeout(one,30);
     }).catch(function(){stage.innerHTML="";$("#cmMsg").textContent="이미지를 만들지 못했어요. 잠시 뒤 다시 눌러 주세요."});
   }
   loadH2C().then(function(){return document.fonts&&document.fonts.ready}).then(one).catch(function(){stage.innerHTML="";$("#cmMsg").textContent="이미지 도구를 불러오지 못했어요. 인터넷 연결을 확인해 주세요."});
 }
 $("#capBtn").onclick=capLog;
+$("#cmClose").onclick=capClose;
+$("#capModal").onclick=function(e){if(e.target===this)capClose()};
 
 /* ---------- 시작 ---------- */
 renderThm();renderTools();restore();renderSpk();renderVic();preview();
