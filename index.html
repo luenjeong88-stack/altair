@@ -518,6 +518,8 @@ footer p{font-size:11px;color:var(--sub);line-height:1.7}
 .ch-body .dc{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid #E1E3F2;border-radius:12px;padding:9px 11px;margin:3px 0;max-width:96%}
 .ch-body .dc-av{width:32px;height:32px;border-radius:50%;background:#EEF0FF;display:grid;place-items:center;flex:none;margin:2px;box-shadow:0 0 0 2px #fff,0 0 0 3.5px #23A55A;overflow:hidden}
 .ch-body .dc-av img{height:18px;width:auto}
+.ch-body .dc-av img.full{width:100%;height:100%;object-fit:cover}
+.ch-body .dc.noav{padding-left:13px}
 .ch-body .dc-h{display:flex;align-items:center;gap:6px;line-height:1.3}
 .ch-body .dc-h b{font-size:13.5px;font-weight:900;color:#5865F2}
 .ch-body .dc.me .dc-h b{color:var(--pink-d)}
@@ -941,20 +943,11 @@ body{overflow-x:clip}
 <div id="gtip"></div>
 <button class="top" id="topBtn" aria-label="맨 위로"><svg viewBox="0 0 24 24" fill="none" stroke="#141218" stroke-width="2.6"><path d="M6 15l6-6 6 6"/></svg></button>
 
-<!-- 이미지 저장 창 -->
-<div id="capModal" aria-hidden="true"><div class="cm-box">
-  <div class="cm-h"><b><i class="spk s"></i>이미지로 저장</b><button class="cm-x" id="cmClose" aria-label="닫기">✕</button></div>
-  <p class="cm-msg" id="cmMsg">만드는 중…</p>
-  <div class="cm-list" id="cmList"></div>
-</div></div>
-<div id="capStage" aria-hidden="true"></div>
-
 <!-- 로그 뷰어 -->
 <div id="viewer">
   <div class="v-top">
     <button class="back" id="vBack" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button>
     <span class="t"><i class="spk s"></i>LOG VIEWER</span>
-    <button class="vsave" id="vSave" aria-label="이미지로 저장"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg>이미지 저장</button>
   </div>
   <div class="v-body" id="vBody"><div class="v-wrap" id="vWrap"></div></div>
 </div>
@@ -1096,6 +1089,10 @@ var DATA = {
        mode:"real"             → 현실 로그 (채팅창 탭·입력칸 없이 '오프라인' 창)
        그 외 문장             → 지문
   */
+  /* 음성 대사 아이콘 — 로그 편집기에서 정해요.  "이름":"이미지"  또는  "이름":"none"(아이콘 없이) */
+  voiceIcons:{ /*@ICONS-START*/
+  /*@ICONS-END*/ },
+
   logs:[ /*@LOGS-START*/
     {no:"001", date:"", title:"첫 만남", tags:["첫 만남","신화 방패"], src:"",
      lines:`그가 다시 모니터로 시선을 돌렸을 때, 아지트 광장 가장자리 분수대 옆에 서 있는 작은 캐릭터 하나가 눈에 들어왔다. 분홍색 트윈테일에 분홍색 눈동자. 메이드복 코스튬을 올핑크로 염색해 입은, 최소 키의 팔라딘이었다.
@@ -1205,7 +1202,7 @@ var DATA = {
 알타이르 현｜여기에 카페 주소랑 연락처 남겨 주시죠. 푸딩도 맛있다고 하셨으니, 내일 아침 식사는 거기서 해결해야겠습니다.
 현은 빈 탄산수 잔을 흘긋 내려다보며 손목시계를 한 번 확인했다. 그리고는 언제 약을 올렸냐는 듯, 처음 로비에서 맞이할 때처럼 흠잡을 데 없이 매너 좋은 미소를 지어 보였다.
 알타이르 현｜새벽에 출근하셔야 한다는데 제가 너무 오래 붙잡아 뒀네요. 주소 적어 주시면 지하철역까지 바래다드리겠습니다, 1위님.`},
-    {no:"005", date:"2024.05.17", title:"광역 어그로", tags:["#거래","#방패","#어그로"], src:"",
+    {no:"005", date:"2024.05.17", title:"광역 어그로", tags:["거래","방패","어그로"], src:"",
      lines:`호텔 객실 안의 조용한 공기를 가르며 현의 입가에서 낮은 웃음소리가 새어 나왔다. 친구 추가를 수락하자마자 날아온 첫인사가 필터링된 욕설이라니, 과연 전 서버 1위 팔라딘다운 복귀 신고식이었다. 아까 라운지에서 고개를 푹 숙이고 앓는 소리를 내던 모습은 꿈이었나 싶을 만큼 위풍당당한 태세 전환이었다.
 
 그런데 험악한 기세로 찍힌 첫 줄 바로 아래에, 달랑 따라붙은 두 번째 줄이 꽤나 가관이었다. 내 방패를 달라는 말을 채 끝맺지도 못하고 ‘조’라고 뭉개진 글자가 분홍빛 귓속말 창에 선명하게 남아 있었다. 급하게 타자를 치느라 오타가 난 것인지, 아니면 오프라인에서 한 번 안면을 텄다고 은근슬쩍 본성이 새어 나온 것인지는 알 수 없었지만 어느 쪽이든 현의 눈에는 더할 나위 없이 훌륭한 놀림감이었다.
@@ -1244,7 +1241,7 @@ var DATA = {
 『[귓]우정뭐: 물론 진짜로 넘겨 드리는 건 내일 아침 열 시에 소금빵이랑 푸딩 맛을 본 다음입니다만!!』
 
 마우스 커서를 쥔 현의 손끝이 책상 위를 가볍게 톡톡 두드렸다. 데네브 광장의 화려한 오로라 아래에서, 그는 분홍색 메이드복을 입은 자그마한 팔라딘이 시야에 나타나기를 느긋하게 기다렸다.`},
-    {no:"006", date:"2024.05.17", title:"광역 어그로 (feat. 거래 취소)", tags:["#거래","#방패","#어그"], src:"",
+    {no:"006", date:"2024.05.17", title:"광역 어그로 (feat. 거래 취소)", tags:["거래","방패","어그"], src:"",
      lines:`데네브 광장의 푸른 세계수 아래로 분홍빛 잔상이 요란하게 튀어 들어왔다. 최소키로 맞춘 자그마한 엘프 팔라딘이 단정한 쓰리피스 정장 차림의 우정뭐 캐릭터 바로 코앞에 급정거하듯 멈춰 섰다. 온통 분홍색으로 염색한 메이드복 프릴이 봄 이벤트 꽃잎 이펙트와 뒤섞여 눈이 시릴 지경이었다.
 
 그 자그마한 머리 위로 하얀 일반 채팅 말풍선이 덩그러니 떠올랐다. 귓속말도 파티 채팅도 아닌, 광장 한복판의 모두가 보란 듯이 띄운 당당한 상납 요구였다.
@@ -1336,7 +1333,46 @@ var DATA = {
 귓속말을 보낸 현의 캐릭터가 데네브 광장의 흩날리는 꽃잎 속에서 반걸음 앞으로 다가섰다. 쓰리피스 정장 등 뒤에 떠 있는 ‘성좌의 수호방패’가 최소키 팔라딘의 분홍색 트윈테일 바로 위에서 푸른 별빛을 얄밉게 반짝였다.
 
 아까 날려 두었던 파티 초대 알림과, ‘봄꽃 분홍 염색약’이 올라간 거래창이 여전히 화면 위에서 토끼말랭이의 클릭을 기다리며 깜빡이고 있었다. 현은 길드 채팅창에서 석영이 세 번째로 자신의 이름을 부르는 것을 곁눈질로 흘려보내며, 책상 위 마우스를 쥔 채 상대의 응답을 느긋하게 기다렸다.`},
-    {no:"007", date:"2024.05.17", title:"거래 완료", tags:["#거래","#방패","#현실과온라인"], src:"",
+    {no:"007", date:"2024.05.17", title:"거래 완료", tags:["거래","방패","현실과온라인"], src:"",
+     lines:`데네브 광장의 세계수 아래에서 분홍빛 메이드복 캐릭터가 돌연 모든 움직임을 멈췄다. 방금 전까지 머리 위로 살벌한 숫자를 띄우며 기세를 올리던 모습은 온데간데없이, 거래창을 앞에 두고 그저 덩그러니 서 있을 뿐이었다. 주변을 둘러싼 구경꾼들이 수군거리는 사이, 호텔 객실 책상 위에 놓인 알타이르 현의 스마트폰이 요란하게 진동하기 시작했다.
+
+화면에 뜬 발신자 이름은 조금 전 저장해 둔 남궁구름이었다. 현은 마우스에서 손을 떼고 스마트폰을 집어 들어 통화 버튼을 눌렀다. 어떤 험한 소리가 날아올지 기대하며 귀에 가져다 댄 수화기 너머로, 예상치도 못한 서러운 울음소리가 쏟아져 들어왔다.
+
+알타이르 현｜……세상에.
+
+현의 입에서 아주 낮고 짧은 탄식이 새어 나왔다. 아까 라운지에서 고개를 푹 숙이고 앓는 소리를 낼 때도 꽤나 당황스러웠지만, 한밤중에 전화를 걸어 진짜로 딸꾹질까지 해 가며 우는 것은 차원이 다른 문제였다. 평생 수많은 사람들을 상대하며 웬만한 일에는 눈썹 하나 까딱하지 않던 그였건만, 방패 하나 안 줬다고 전화기 너머에서 훌쩍이는 전 서버 1위 랭커 앞에서는 헛웃음부터 터져 나왔다.
+
+그사이 모니터 속 데네브 광장은 그야말로 난장판이 되어 가고 있었다. 휴지심의 스트리머 부먹파인애플피자와 직살이 캐릭터 주위를 맴돌고 있었고, 흑요석 길드 채팅창에서는 석영의 불호령이 떨어지고 있었다. 가만히 서 있는 두 팔라딘을 두고 온갖 추측이 난무하는 중이었다.
+
+『[일반]부먹파인애플피자: 야 잠깐만 토끼말랭이 갑자기 왜 가만히 서 있냐?? 키보드 샷건 치다 부쉈나』
+『[일반]직살: 우정뭐님이 현피에서 이겨서 기강 잡으신 듯 ㅋㅋㅋㅋ 숨도 못 쉬는데요 지금』
+『[길드]석영: 우정뭐님 내 말 안 들립니까 당장 거래창 닫고 아지트로 오라고 했습니다』
+『[길드]건전한닉네임28: 야 쟤네 둘이 지금 전화하는 거 아님?? 둘 다 동시에 멈췄는데 소름 돋네』
+
+현은 한 손으로 스마트폰을 귀에 댄 채, 다른 한 손으로 마우스를 가볍게 쥐었다. 길드 마스터의 호출이나 스트리머들의 호들갑 따위는 지금 그의 관심사가 아니었다. 수화기 너머로 들려오는 갸녀리고 청량한 목소리가 눈물 범벅이 되어 방패를 달라고 조르는 통에, 더 이상 약을 올리는 것도 어른스럽지 못한 짓이 되어 버렸다.
+
+알타이르 현｜알겠습니다, 알겠어요. 울지 마십시오.
+
+그는 평소보다 한결 낮고 부드러운 목소리로 상대를 달래며, 열려 있던 거래창에서 봄꽃 분홍 염색약을 내렸다. 대신 인벤토리 첫 번째 칸에 있던 신화 등급의 ‘성좌의 수호방패’를 그 자리에 나란히 올려놓았다. 아까처럼 얄밉게 창을 닫아 버리는 대신, 이번에는 망설임 없이 거래 확인 버튼을 눌러 자신의 칸을 노란색 준비 완료 상태로 바꿨다.
+
+『[시스템]거래 물품 등록이 완료되었습니다. 상대방의 확인을 기다립니다.』
+
+거래창 위에 찬란한 푸른 별빛 오라를 뿜어내는 방패와 봄꽃 분홍 염색약이 나란히 올라가자, 현은 캐릭터의 스킬 단축키 하나를 가볍게 눌렀다. 엘프 팔라딘의 고유 스킬인 성좌의 결계가 발동되며, 우정뭐와 토끼말랭이의 캐릭터 주변으로 반투명하고 거대한 푸른 보호막이 둥글게 펼쳐졌다. 주변에서 얼쩡거리던 직살과 구경꾼들의 캐릭터가 결계 밖으로 밀려나며 시야에서 차단되었다.
+
+『[일반]습박힐던져: 헐 뭐야 왜 갑자기 결계를 치세요?!?!』
+『[일반]부먹파인애플피자: 야 안 보여 비켜 봐!! 방패 진짜로 넘기는 거냐고!!』
+『[길드]민트초코솔의눈: 미친 저 오빠 진짜로 방패 주나 본데?!?! 길마님 뒷목 잡는 소리 여기까지 들림 ㅠㅠ』
+
+결계 안쪽의 고요해진 공간에서, 쓰리피스 정장 차림의 엘프가 분홍색 메이드복을 입은 작은 팔라딘을 가만히 내려다보았다. 현은 책상 등받이에 느긋하게 몸을 기대며 수화기를 고쳐 쥐었다. 아까까지 그렇게 기고만장하게 약을 올리던 사람치고는 너무나 손쉬운 항복이었지만, 이상하게도 기분은 나쁘지 않았다.
+
+알타이르 현｜화면 보십시오, 사장님. 방패 올려놨고 확인 버튼까지 눌렀습니다.
+
+그는 전화기 너머의 훌쩍이는 숨소리에 귀를 기울이며 나지막하게 말을 이었다. 장난기는 조금 걷어 낸 대신, 밤늦게 우는 아이를 어르는 듯한 다정하고 침착한 어조였다.
+
+알타이르 현｜염색약도 같이 넣어 드렸으니까, 내일 아침까지 기다릴 것 없이 지금 바로 받으세요. 대신 그거 받으시면 눈물 닦고 바로 주무시러 가야 합니다.
+
+데네브 광장의 푸른 보호막 안에서, 수락 버튼 하나만을 남겨 둔 거래창이 조용히 빛나고 있었다. 현은 수화기를 귀에 대고, 모니터 너머의 작은 주인이 눈물을 그치고 마우스를 움직이기를 기다렸다.`},
+    {no:"007", date:"2024.05.17", title:"거래 완료", tags:["거래","방패","현실과온라인"], src:"",
      lines:`데네브 광장의 세계수 아래에서 분홍빛 메이드복 캐릭터가 돌연 모든 움직임을 멈췄다. 방금 전까지 머리 위로 살벌한 숫자를 띄우며 기세를 올리던 모습은 온데간데없이, 거래창을 앞에 두고 그저 덩그러니 서 있을 뿐이었다. 주변을 둘러싼 구경꾼들이 수군거리는 사이, 호텔 객실 책상 위에 놓인 알타이르 현의 스마트폰이 요란하게 진동하기 시작했다.
 
 화면에 뜬 발신자 이름은 조금 전 저장해 둔 남궁구름이었다. 현은 마우스에서 손을 떼고 스마트폰을 집어 들어 통화 버튼을 눌렀다. 어떤 험한 소리가 날아올지 기대하며 귀에 가져다 댄 수화기 너머로, 예상치도 못한 서러운 울음소리가 쏟아져 들어왔다.
@@ -1385,6 +1421,7 @@ var DATA = {
     {src:"", title:"일러스트", by:""}
   ]
 };
+(DATA.logs||[]).forEach(function(l){l.tags=(l.tags||[]).map(function(t){return String(t).replace(/^[#＃]+/,"").trim()}).filter(Boolean)});
 /* ===================== 아래는 건드리지 않아도 됩니다 ===================== */
 
 var $=function(s,r){return (r||document).querySelector(s)};
@@ -1530,8 +1567,8 @@ function parseLines(txt,time,mode){
       return '<div class="rs'+(rn===DATA.u.name?' me':'')+'"><span class="rs-id">'+esc(rn)+'</span><div class="rs-b">'+esc(vc[2])+'</div></div>';
     }
     if(vc){
-      var vn=vc[1].trim(),vw=vn===uN?" me":(vn===mN?" him":""),vi=vn===mN?ICON_M:(vn===uN?ICON_U:"");
-      return '<div class="dc'+vw+'" data-ch="voice"><span class="dc-av">'+(vi?'<img src="'+vi+'" alt="">':'')+'</span><div class="dc-m"><div class="dc-h"><b>'+esc(vn)+'</b><span class="dc-tag"><svg viewBox="0 0 12 12"><path d="M2 7V6a4 4 0 0 1 8 0v1" fill="none" stroke="#fff" stroke-width="1.2"/><rect x="1.2" y="6.6" width="2.4" height="3.6" rx="1" fill="#fff"/><rect x="8.4" y="6.6" width="2.4" height="3.6" rx="1" fill="#fff"/></svg>VOICE</span></div><p>'+esc(vc[2])+'</p></div></div>';
+      var vn=vc[1].trim(),vw=vn===uN?" me":(vn===mN?" him":""),VI=(DATA.voiceIcons||{})[vn],vi=VI==="none"?null:(VI||(vn===mN?ICON_M:(vn===uN?ICON_U:"")));
+      return '<div class="dc'+vw+(vi===null?' noav':'')+'" data-ch="voice">'+(vi===null?'':'<span class="dc-av">'+(vi?'<img'+(VI?' class="full"':'')+' src="'+vi+'" alt="">':'')+'</span>')+'<div class="dc-m"><div class="dc-h"><b>'+esc(vn)+'</b><span class="dc-tag"><svg viewBox="0 0 12 12"><path d="M2 7V6a4 4 0 0 1 8 0v1" fill="none" stroke="#fff" stroke-width="1.2"/><rect x="1.2" y="6.6" width="2.4" height="3.6" rx="1" fill="#fff"/><rect x="8.4" y="6.6" width="2.4" height="3.6" rx="1" fill="#fff"/></svg>VOICE</span></div><p>'+esc(vc[2])+'</p></div></div>';
     }
     var br=s.match(/^『([\s\S]*)』$/);if(br)s=br[1].trim();
     var chm=s.match(/^\[(시스템|파티|귓|귓속말|일반|길드)\]\s*([\s\S]*)$/);
@@ -1582,50 +1619,7 @@ function openLog(i){
   $("#viewer").classList.add("open");document.body.style.overflow="hidden";
 }
 function lmode(l){return l.mode==="real"?'<span class="lm off"><i></i>OFFLINE</span>':'<span class="lm on"><i></i>ONLINE</span>'}
-/* 로그를 이미지로 저장 (긴 로그는 여러 장으로 나눔) */
-var H2C_SRC=["https://cdn.jsdelivr.net/npm/html2canvas-pro@1.5.8/dist/html2canvas-pro.min.js","https://unpkg.com/html2canvas-pro@1.5.8/dist/html2canvas-pro.min.js"];
-function loadH2C(){return new Promise(function(ok,no){if(window.html2canvas)return ok();var i=0;(function next(){if(i>=H2C_SRC.length)return no();var sc=document.createElement("script");sc.src=H2C_SRC[i++];sc.onload=ok;sc.onerror=function(){sc.remove();next()};document.head.appendChild(sc)})()})}
-function capClose(){$("#capModal").classList.remove("open");$("#cmList").innerHTML=""}
-function capLog(){
-  var l=curList[curIdx];if(!l)return;
-  var real=l.mode==="real",stage=$("#capStage"),M=$("#capModal");
-  $("#cmList").innerHTML="";$("#cmMsg").textContent="이미지 만드는 중…";M.classList.add("open");
-  var bar=function(t){return '<div class="win-bar"><span><i class="spk s"></i>'+t+'</span><span class="win-btns"><i></i><i></i><i class="x"></i></span></div>'};
-  var PG=l.lines.split(/\n\s*={3,}\s*\n/),parts=[];
-  PG.forEach(function(t,k){if(PG.length>1)parts.push('<p class="cap-pg">'+(k+1)+'장</p>');
-    var tmp=document.createElement("div");tmp.innerHTML=parseLines(t,PG.length>1?"":l.time,l.mode).html;
-    Array.prototype.forEach.call(tmp.children,function(c){parts.push(c.outerHTML)})});
-  /* 1) 줄마다 높이 재기 */
-  stage.innerHTML='<div class="capimg"><div class="win chat'+(real?' real-log':'')+'">'+bar("")+'<div class="ch-body" id="capMeasure">'+parts.join("")+'</div></div></div>';
-  var kids=$("#capMeasure").children,H=[];
-  for(var i=0;i<kids.length;i++){var a=kids[i].getBoundingClientRect().top,b=i<kids.length-1?kids[i+1].getBoundingClientRect().top:kids[i].getBoundingClientRect().bottom+5;H.push(b-a)}
-  /* 2) 한 장에 약 1900px씩 나누기 */
-  var MAX=1900,chunks=[[]],h=0;
-  parts.forEach(function(p,i){if(h+H[i]>MAX&&chunks[chunks.length-1].length){chunks.push([]);h=0}chunks[chunks.length-1].push(p);h+=H[i]});
-  var N=chunks.length,head='<div class="v-head"><div class="no">LOG #'+esc(l.no)+lmode(l)+'</div><h2>'+esc(l.title)+'</h2><div class="meta">'+(l.date?'<span>'+esc(l.date)+'</span>':'')+(l.tags||[]).map(function(t){return '<em>#'+esc(t)+'</em>'}).join("")+'</div></div>';
-  var html=chunks.map(function(c,k){
-    return '<div class="capimg">'+(k===0?head:'<p class="cap-h2">LOG #'+esc(l.no)+' <b>'+esc(l.title)+'</b></p>')+
-      '<div class="win chat'+(real?' real-log':'')+'">'+bar(real?'오프라인':'채팅')+'<div class="ch-body">'+c.join("")+'</div></div>'+
-      (k<N-1?'<p class="cap-more">다음 이미지에 이어져요 ('+(k+1)+' / '+N+')</p>':'')+
-      '<div class="cap-f"><span>'+esc(DATA.site.pair)+'</span><span><b>BLUE FAIRY</b>'+(N>1?' · '+(k+1)+'/'+N:'')+'</span></div></div>'});
-  stage.innerHTML=html.join("");
-  var boxes=stage.querySelectorAll(".capimg"),out=[],k=0;
-  function one(){
-    if(k>=boxes.length){stage.innerHTML="";$("#cmMsg").innerHTML=N>1?'로그가 길어서 <b>'+N+'장</b>으로 나눴어요. 사진을 길게 눌러 사진 앱에 저장하거나, 저장 버튼을 눌러 주세요.':'사진을 길게 눌러 사진 앱에 저장하거나, 저장 버튼을 눌러 주세요.';return}
-    $("#cmMsg").textContent="이미지 만드는 중… ("+(k+1)+" / "+N+")";
-    html2canvas(boxes[k],{scale:2,backgroundColor:"#ffffff",useCORS:true,logging:false}).then(function(cv){
-      var url=cv.toDataURL("image/png"),nm="LOG"+String(l.no).replace(/[^0-9A-Za-z]/g,"")+(N>1?"_"+(k+1):"")+".png";
-      var d=document.createElement("div");d.className="cm-item";
-      d.innerHTML='<img alt="로그 이미지 '+(k+1)+'"><div class="row"><span>'+(k+1)+' / '+N+'</span><a download="'+nm+'">저장</a></div>';
-      d.querySelector("img").src=url;d.querySelector("a").href=url;$("#cmList").appendChild(d);k++;setTimeout(one,30);
-    }).catch(function(){stage.innerHTML="";$("#cmMsg").textContent="이미지를 만들지 못했어요. 잠시 뒤 다시 눌러 주세요."});
-  }
-  loadH2C().then(function(){return document.fonts&&document.fonts.ready}).then(one).catch(function(){stage.innerHTML="";$("#cmMsg").textContent="이미지 도구를 불러오지 못했어요. 인터넷 연결을 확인해 주세요."});
-}
-$("#vSave").onclick=capLog;
 if(DATA.site.editor)$("#admLink").setAttribute("href",DATA.site.editor);else $(".adm-row").style.display="none";
-$("#cmClose").onclick=capClose;
-$("#capModal").onclick=function(e){if(e.target===this)capClose()};
 /* 장 넘기기 (좌우 슬라이드) */
 function initSlides(){
   var sl=$("#slides");if(!sl)return;
