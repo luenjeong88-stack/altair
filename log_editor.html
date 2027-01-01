@@ -247,7 +247,7 @@ input[type=file]{display:none}
 .chips button.on{background:var(--pink);color:#fff}
 .chips button.add{border-style:dashed;color:var(--sub)}
 .tb{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
-.tb button{height:32px;padding:0 10px;border:1.5px solid var(--ink);border-radius:10px;font-size:12px;font-weight:800;background:#fff;white-space:nowrap}
+.tb button{display:inline-flex;align-items:center;justify-content:center;line-height:1;height:32px;padding:0 10px;border:1.5px solid var(--ink);border-radius:10px;font-size:12px;font-weight:800;background:#fff;white-space:nowrap}
 .tb button.c-일반{background:#fff}
 .tb button.c-파티{background:var(--pink-l)}
 .tb button.c-길드{background:#E3F5EC}
@@ -492,8 +492,8 @@ $$("[data-close]").forEach(function(b){b.onclick=function(){b.closest(".modal").
 
 /* ---------- 도구 버튼 ---------- */
 var TOOLS_AUTO=[["auto","✦ 자동 인식"],["|"]];
-var TOOLS_ON=[["일반","일반"],["파티","파티"],["길드","길드"],["귓","귓속말"],["시스템","시스템"],["|"],["say","음성 대사｜"],["|"],["loc","# 장소"],["hr","구분선"],["pg","장 나누기"],["plain","지문으로"],["star","* 지우기"]];
-var TOOLS_OFF=[["say","대사｜"],["voice","“목소리”"],["|"],["일반","일반"],["파티","파티"],["귓","귓속말"],["시스템","시스템"],["|"],["loc","# 장소"],["hr","구분선"],["pg","장 나누기"],["plain","지문으로"],["star","* 지우기"]];
+var TOOLS_ON=[["일반","일반"],["파티","파티"],["길드","길드"],["귓","귓속말"],["시스템","시스템"],["|"],["say","음성(현실) 대사"],["|"],["loc","# 장소"],["hr","구분선"],["pg","장 나누기"],["plain","지문으로"],["star","* 지우기"]];
+var TOOLS_OFF=[["say","음성(현실) 대사"],["voice","“목소리”"],["|"],["일반","일반"],["파티","파티"],["귓","귓속말"],["시스템","시스템"],["|"],["loc","# 장소"],["hr","구분선"],["pg","장 나누기"],["plain","지문으로"],["star","* 지우기"]];
 function renderTools(){
   var T=TOOLS_AUTO.concat(MODE==="real"?TOOLS_OFF:TOOLS_ON);
   $("#tb").innerHTML=T.map(function(t){if(t[0]==="|")return '<span class="sep"></span>';var c=/^(일반|파티|길드|귓|시스템)$/.test(t[0])?"c-"+t[0]:(t[0]==="say"?"say":(t[0]==="auto"?"auto":(/^(hr|pg|star|plain)$/.test(t[0])?"ghost":"")));return '<button class="'+c+'" data-t="'+t[0]+'">'+t[1]+'</button>'}).join("");
