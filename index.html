@@ -715,6 +715,35 @@ footer .logo b{color:var(--ink)}
 .pf .badge .dot{width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px var(--ink);flex:none}
 /* 로그 지문: 좌우맞춤, 빈틈없이 */
 .ch-body .cl-narr,.ch-body .cl-voice{text-align:justify;text-justify:inter-character;word-break:normal;overflow-wrap:anywhere;line-break:strict}
+/* 이미지 저장 */
+.vsave{margin-left:auto;display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 12px 0 10px;border:var(--b);border-radius:999px;background:var(--pink);color:#fff;font-size:12px;font-weight:800;box-shadow:2px 2px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.vsave:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--ink)}
+.vsave svg{width:14px;height:14px}
+#capStage{position:fixed;left:-10000px;top:0;width:420px;pointer-events:none}
+.cap{width:420px;background:#fff;padding:22px 18px 16px}
+.cap .v-head{margin:0 5px 16px 0}
+.cap .cap-h2{display:flex;align-items:center;gap:6px;margin:0 0 12px;font-size:12px;font-weight:900;color:var(--pink-d)}
+.cap .cap-h2 b{color:var(--ink);font-size:14px;letter-spacing:-.04em}
+.cap .win{margin:0 5px 0 0}
+.cap .ch-body{min-height:0}
+.cap .cap-pg{display:flex;align-items:center;gap:8px;margin:10px 0 4px;font-size:11px;font-weight:900;color:var(--pink-d)}
+.cap .cap-pg:before,.cap .cap-pg:after{content:"";flex:1;height:1.5px;background:var(--pink)}
+.cap .cap-more{text-align:center;font-size:11px;font-weight:800;color:var(--sub);margin:6px 0 0}
+.cap .cap-f{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:10.5px;font-weight:800;color:var(--sub)}
+.cap .spk{display:none}
+.cap .win-bar>span:first-child:before{content:"✦";color:var(--pink);margin-right:5px;font-size:11px}
+.cap .cap-f b{color:var(--ink);font-family:var(--f-eng);letter-spacing:.02em}
+#capModal{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+#capModal.open{display:flex}
+.cm-box{width:min(100%,440px);max-height:88vh;display:flex;flex-direction:column;background:#fff;border:var(--b);border-radius:20px;box-shadow:var(--sh);overflow:hidden}
+.cm-h{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:var(--b)}
+.cm-h b{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:900}
+.cm-x{width:30px;height:30px;border:var(--b);border-radius:50%;font-weight:900;font-size:12px;display:grid;place-items:center}
+.cm-msg{margin:0;padding:10px 14px;font-size:12px;font-weight:700;color:var(--sub);line-height:1.5;border-bottom:1px solid var(--hair)}
+.cm-list{overflow-y:auto;padding:12px 14px 16px;display:flex;flex-direction:column;gap:14px;-webkit-overflow-scrolling:touch}
+.cm-item img{display:block;width:100%;border:var(--b);border-radius:12px;-webkit-touch-callout:default}
+.cm-item .row{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:11px;font-weight:800;color:var(--sub)}
+.cm-item a{display:inline-flex;align-items:center;height:30px;padding:0 12px;border:var(--b);border-radius:999px;background:var(--ink);color:#fff;font-size:11.5px;font-weight:800;text-decoration:none}
 /* ONLINE · OFFLINE 표시 */
 .lm{display:inline-flex;align-items:center;gap:4px;margin-left:7px;padding:1px 7px 1px 6px;border:1.5px solid var(--ink);border-radius:999px;font-family:var(--f-body);font-size:9.5px;font-weight:900;letter-spacing:.04em;line-height:1.5;vertical-align:2px;white-space:nowrap}
 .lm i{width:6px;height:6px;border-radius:50%;flex:none}
@@ -905,11 +934,20 @@ body{overflow-x:clip}
 <div id="gtip"></div>
 <button class="top" id="topBtn" aria-label="맨 위로"><svg viewBox="0 0 24 24" fill="none" stroke="#141218" stroke-width="2.6"><path d="M6 15l6-6 6 6"/></svg></button>
 
+<!-- 이미지 저장 창 -->
+<div id="capModal" aria-hidden="true"><div class="cm-box">
+  <div class="cm-h"><b><i class="spk s"></i>이미지로 저장</b><button class="cm-x" id="cmClose" aria-label="닫기">✕</button></div>
+  <p class="cm-msg" id="cmMsg">만드는 중…</p>
+  <div class="cm-list" id="cmList"></div>
+</div></div>
+<div id="capStage" aria-hidden="true"></div>
+
 <!-- 로그 뷰어 -->
 <div id="viewer">
   <div class="v-top">
     <button class="back" id="vBack" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button>
     <span class="t"><i class="spk s"></i>LOG VIEWER</span>
+    <button class="vsave" id="vSave" aria-label="이미지로 저장"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg>이미지 저장</button>
   </div>
   <div class="v-body" id="vBody"><div class="v-wrap" id="vWrap"></div></div>
 </div>
@@ -1367,6 +1405,49 @@ function openLog(i){
   $("#viewer").classList.add("open");document.body.style.overflow="hidden";
 }
 function lmode(l){return l.mode==="real"?'<span class="lm off"><i></i>OFFLINE</span>':'<span class="lm on"><i></i>ONLINE</span>'}
+/* 로그를 이미지로 저장 (긴 로그는 여러 장으로 나눔) */
+var H2C_SRC=["https://cdn.jsdelivr.net/npm/html2canvas-pro@1.5.8/dist/html2canvas-pro.min.js","https://unpkg.com/html2canvas-pro@1.5.8/dist/html2canvas-pro.min.js"];
+function loadH2C(){return new Promise(function(ok,no){if(window.html2canvas)return ok();var i=0;(function next(){if(i>=H2C_SRC.length)return no();var sc=document.createElement("script");sc.src=H2C_SRC[i++];sc.onload=ok;sc.onerror=function(){sc.remove();next()};document.head.appendChild(sc)})()})}
+function capClose(){$("#capModal").classList.remove("open");$("#cmList").innerHTML=""}
+function capLog(){
+  var l=curList[curIdx];if(!l)return;
+  var real=l.mode==="real",stage=$("#capStage"),M=$("#capModal");
+  $("#cmList").innerHTML="";$("#cmMsg").textContent="이미지 만드는 중…";M.classList.add("open");
+  var bar=function(t){return '<div class="win-bar"><span><i class="spk s"></i>'+t+'</span><span class="win-btns"><i></i><i></i><i class="x"></i></span></div>'};
+  var PG=l.lines.split(/\n\s*={3,}\s*\n/),parts=[];
+  PG.forEach(function(t,k){if(PG.length>1)parts.push('<p class="cap-pg">'+(k+1)+'장</p>');
+    var tmp=document.createElement("div");tmp.innerHTML=parseLines(t,PG.length>1?"":l.time,l.mode).html;
+    Array.prototype.forEach.call(tmp.children,function(c){parts.push(c.outerHTML)})});
+  /* 1) 줄마다 높이 재기 */
+  stage.innerHTML='<div class="cap"><div class="win chat'+(real?' real-log':'')+'">'+bar("")+'<div class="ch-body" id="capMeasure">'+parts.join("")+'</div></div></div>';
+  var kids=$("#capMeasure").children,H=[];
+  for(var i=0;i<kids.length;i++){var a=kids[i].getBoundingClientRect().top,b=i<kids.length-1?kids[i+1].getBoundingClientRect().top:kids[i].getBoundingClientRect().bottom+5;H.push(b-a)}
+  /* 2) 한 장에 약 1900px씩 나누기 */
+  var MAX=1900,chunks=[[]],h=0;
+  parts.forEach(function(p,i){if(h+H[i]>MAX&&chunks[chunks.length-1].length){chunks.push([]);h=0}chunks[chunks.length-1].push(p);h+=H[i]});
+  var N=chunks.length,head='<div class="v-head"><div class="no">LOG #'+esc(l.no)+lmode(l)+'</div><h2>'+esc(l.title)+'</h2><div class="meta">'+(l.date?'<span>'+esc(l.date)+'</span>':'')+(l.tags||[]).map(function(t){return '<em>#'+esc(t)+'</em>'}).join("")+'</div></div>';
+  var html=chunks.map(function(c,k){
+    return '<div class="cap">'+(k===0?head:'<p class="cap-h2">LOG #'+esc(l.no)+' <b>'+esc(l.title)+'</b></p>')+
+      '<div class="win chat'+(real?' real-log':'')+'">'+bar(real?'오프라인':'채팅')+'<div class="ch-body">'+c.join("")+'</div></div>'+
+      (k<N-1?'<p class="cap-more">다음 이미지에 이어져요 ('+(k+1)+' / '+N+')</p>':'')+
+      '<div class="cap-f"><span>'+esc(DATA.site.pair)+'</span><span><b>BLUE FAIRY</b>'+(N>1?' · '+(k+1)+'/'+N:'')+'</span></div></div>'});
+  stage.innerHTML=html.join("");
+  var boxes=stage.querySelectorAll(".cap"),out=[],k=0;
+  function one(){
+    if(k>=boxes.length){stage.innerHTML="";$("#cmMsg").innerHTML=N>1?'로그가 길어서 <b>'+N+'장</b>으로 나눴어요. 사진을 길게 눌러 사진 앱에 저장하거나, 저장 버튼을 눌러 주세요.':'사진을 길게 눌러 사진 앱에 저장하거나, 저장 버튼을 눌러 주세요.';return}
+    $("#cmMsg").textContent="이미지 만드는 중… ("+(k+1)+" / "+N+")";
+    html2canvas(boxes[k],{scale:2,backgroundColor:"#ffffff",useCORS:true,logging:false}).then(function(cv){
+      var url=cv.toDataURL("image/png"),nm="LOG"+String(l.no).replace(/[^0-9A-Za-z]/g,"")+(N>1?"_"+(k+1):"")+".png";
+      var d=document.createElement("div");d.className="cm-item";
+      d.innerHTML='<img alt="로그 이미지 '+(k+1)+'"><div class="row"><span>'+(k+1)+' / '+N+'</span><a download="'+nm+'">저장</a></div>';
+      d.querySelector("img").src=url;d.querySelector("a").href=url;$("#cmList").appendChild(d);k++;setTimeout(one,30);
+    }).catch(function(){stage.innerHTML="";$("#cmMsg").textContent="이미지를 만들지 못했어요. 잠시 뒤 다시 눌러 주세요."});
+  }
+  loadH2C().then(function(){return document.fonts&&document.fonts.ready}).then(one).catch(function(){stage.innerHTML="";$("#cmMsg").textContent="이미지 도구를 불러오지 못했어요. 인터넷 연결을 확인해 주세요."});
+}
+$("#vSave").onclick=capLog;
+$("#cmClose").onclick=capClose;
+$("#capModal").onclick=function(e){if(e.target===this)capClose()};
 /* 장 넘기기 (좌우 슬라이드) */
 function initSlides(){
   var sl=$("#slides");if(!sl)return;
