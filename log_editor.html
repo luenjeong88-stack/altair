@@ -280,6 +280,20 @@ textarea{width:100%;min-height:52vh;margin-top:12px;border:var(--b);border-radiu
 .modal p{margin:0 0 12px;font-size:13px;color:#55515C}
 .modal textarea{min-height:200px;font-size:12px;line-height:1.5}
 .modal input{width:100%;height:42px;border:var(--b);border-radius:12px;padding:0 12px;font-size:16px;margin-bottom:12px}
+.gh .ghs{margin-left:auto;font-size:10.5px;font-weight:900;padding:1px 9px;border:1.5px solid #B9B5BF;border-radius:999px;color:#8A8592;background:#F1F0F3}
+.gh .ghs.on{border-color:var(--ink);color:var(--ink);background:#fff}
+.gh .ghs.on:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--pink);margin-right:5px;vertical-align:1px}
+.card>h2 .sub{font-size:11px;font-weight:800;color:var(--sub);margin-left:2px}
+.row.nowrap{flex-wrap:nowrap}
+.gin{flex:1;height:42px;border:var(--b);border-radius:12px;padding:0 12px;font-size:16px;outline:none}
+.lnk{font-size:11.5px;font-weight:800;color:var(--pink-d);text-decoration:underline}
+.ghinfo{margin:0 0 10px;font-size:12.5px;font-weight:700;line-height:1.55}
+.ghinfo b{font-weight:900}
+details.tok{margin-top:12px;border:1px solid var(--hair);border-radius:12px;padding:8px 12px;background:var(--pink-ll);font-size:12px}
+details.tok summary{font-weight:900;cursor:pointer}
+details.tok ol{margin:8px 0 6px;padding-left:18px;line-height:1.8}
+details.tok p{margin:0;color:var(--pink-d);font-weight:800}
+a.btn{text-decoration:none;color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -290,8 +304,43 @@ textarea{width:100%;min-height:52vh;margin-top:12px;border:var(--b);border-radiu
 </header>
 
 <div class="wrap">
+  <section class="card gh" id="ghCard">
+    <h2><b>✦</b>깃허브 연결<span class="ghs" id="ghState">연결 안 됨</span></h2>
+    <div id="ghLock" hidden>
+      <p class="hint" style="margin:0 0 8px">관리 비밀번호를 넣으면 홈페이지 로그를 바로 불러와요.</p>
+      <div class="row nowrap"><input type="password" id="ghPw" class="gin" placeholder="관리 비밀번호" autocomplete="current-password"><button class="btn pk" id="ghOpen">열기</button></div>
+      <p class="hint"><button class="lnk" id="ghReset">다시 설정하기</button></p>
+    </div>
+    <div id="ghSetup">
+      <p class="hint" style="margin:0 0 10px">처음 한 번만 적으면 돼요. 토큰은 이 기기 안에만 비밀번호로 잠가서 보관하고, 어디에도 보내지 않아요(깃허브 제외).</p>
+      <div class="fg">
+        <div class="f full"><label for="ghRepo">저장소 (아이디/저장소이름)</label><input id="ghRepo" placeholder="my-id/my-homepage" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+        <div class="f"><label for="ghPath">파일 경로</label><input id="ghPath" value="index.html" autocapitalize="off" spellcheck="false"></div>
+        <div class="f"><label for="ghBranch">브랜치</label><input id="ghBranch" value="main" autocapitalize="off" spellcheck="false"></div>
+        <div class="f full"><label for="ghTok">깃허브 토큰</label><input id="ghTok" type="password" placeholder="github_pat_로 시작하는 긴 글자" autocomplete="off" spellcheck="false"></div>
+        <div class="f full"><label for="ghNewPw">관리 비밀번호 정하기 (4자 이상)</label><input id="ghNewPw" type="password" placeholder="다음부터는 이것만 넣으면 돼요" autocomplete="new-password"></div>
+      </div>
+      <div class="row" style="margin-top:10px"><button class="btn ink" id="ghConnect">연결하고 불러오기</button></div>
+      <details class="tok"><summary>토큰 만드는 법</summary>
+        <ol>
+          <li>깃허브 → 오른쪽 위 프로필 → <b>Settings</b></li>
+          <li>맨 아래 <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b></li>
+          <li>이름은 아무거나, 기간은 원하는 만큼</li>
+          <li><b>Repository access</b> → <b>Only select repositories</b> → 홈페이지 저장소 하나만 고르기</li>
+          <li><b>Permissions</b> → <b>Contents</b> → <b>Read and write</b></li>
+          <li>만들어진 토큰(github_pat_…)을 복사해서 위 칸에 붙여 넣기</li>
+        </ol>
+        <p>토큰은 비밀번호와 같아요. 다른 사람에게 보여 주지 마세요.</p>
+      </details>
+    </div>
+    <div id="ghOn" hidden>
+      <p class="ghinfo" id="ghInfo"></p>
+      <div class="row"><button class="btn sm" id="ghReload">다시 불러오기</button><button class="btn sm" id="ghLockBtn">잠그기</button><a class="btn sm" id="ghHome" href="./">홈페이지 보기</a></div>
+    </div>
+  </section>
+
   <section class="card">
-    <h2><b>1</b>index.html 불러오기</h2>
+    <h2><b>1</b>index.html 불러오기 <small class="sub">깃허브 대신 파일로</small></h2>
     <div class="row">
       <label class="btn ink" for="fileIn">내 index.html 고르기</label>
       <input type="file" id="fileIn" accept=".html,.htm,text/html">
@@ -341,6 +390,12 @@ textarea{width:100%;min-height:52vh;margin-top:12px;border:var(--b);border-radiu
   <button class="btn pk" id="dlBtn">index.html 받기</button>
 </div></div>
 <div id="toast"></div>
+<div class="modal" id="mPush"><div class="box">
+  <h3>깃허브에 저장할까요?</h3>
+  <p id="pushMsg"></p>
+  <div class="f" style="margin-bottom:12px"><label for="pushNote">메모 (선택)</label><input id="pushNote" placeholder="예) 로그 5 추가"></div>
+  <div class="row" style="justify-content:flex-end"><button class="btn sm" data-close>취소</button><button class="btn sm pk" id="pushOk">저장하기</button></div>
+</div></div>
 <div id="capModal" aria-hidden="true"><div class="cm-box">
   <div class="cm-h"><b><i class="spk s"></i>이미지로 저장</b><button class="cm-x" id="cmClose" aria-label="닫기">✕</button></div>
   <p class="cm-msg" id="cmMsg">만드는 중…</p>
@@ -598,25 +653,30 @@ function ser(l){
   if(l.mode==="real")f.push('mode:"real"');if(l.time)f.push("time:"+J(l.time));
   return "    {"+f.join(", ")+",\n     lines:"+bt(l.lines||"")+"}";
 }
-$("#saveBtn").onclick=function(){
-  var l=cur();if(!l.title){toast("제목을 적어 주세요");$("#fTitle").focus();return}if(!l.lines){toast("내용이 비어 있어요");return}
+function saveForm(quiet){
+  var l=cur();if(!l.title){toast("제목을 적어 주세요");$("#fTitle").focus();return false}if(!l.lines){toast("내용이 비어 있어요");return false}
   if(!l.no)l.no=nextNo();
-  if(EDIT>-1){var old=LOGS[EDIT];if(old&&old.src)l.src=old.src;if(old&&old.time)l.time=old.time;LOGS[EDIT]=l;toast("#"+l.no+" 수정했어요")}
-  else{LOGS.push(l);EDIT=LOGS.length-1;toast("#"+l.no+" 목록에 넣었어요")}
+  if(EDIT>-1){var old=LOGS[EDIT];if(old&&old.src)l.src=old.src;if(old&&old.time)l.time=old.time;LOGS[EDIT]=l;if(!quiet)toast("#"+l.no+" 수정했어요")}
+  else{LOGS.push(l);EDIT=LOGS.length-1;if(!quiet)toast("#"+l.no+" 목록에 넣었어요")}
   $("#formTitle").textContent="#"+l.no+" 고치는 중";renderList();
   if(SRC)$("#fileInfo").innerHTML=esc(FNAME)+"<br>로그 "+LOGS.length+"개 · 저장 전";
-};
+  return true;
+}
+function formDirty(){var l=cur();if(!l.title&&!l.lines)return false;if(EDIT<0)return true;var o=LOGS[EDIT]||{};return l.title!==(o.title||"")||l.lines!==(o.lines||"")||l.no!==(o.no||"")||l.mode!==(o.mode==="real"?"real":"")||l.date!==(o.date||"")||JSON.stringify(l.tags)!==JSON.stringify(o.tags||[])}
+$("#saveBtn").onclick=function(){saveForm(false)};
 function buildFile(){
   var r=findRegion(SRC),inner=" /*@LOGS-START*/\n"+LOGS.map(ser).join(",\n")+"\n  /*@LOGS-END*/ ";
   return SRC.slice(0,r.open)+inner+SRC.slice(r.close);
 }
 function codeOnly(msg){
+  $("#codeOut").style.display="";$("#copyBtn").style.display="";$("#mCode h3").textContent="코드 복사";
   var l=EDIT>-1?LOGS[EDIT]:cur();
   $("#codeOut").value=SRC?LOGS.map(ser).join(",\n"):ser(l)+",";
   $("#codeMsg").innerHTML=msg||"index.html에서 <b>logs:[</b> 를 찾아, 그 바로 아래에 붙여 넣으면 돼요.";
   $("#mCode").classList.add("open");
 }
 $("#dlBtn").onclick=function(){
+  if(GH.token&&GH.sha){ghAskPush();return}
   if(!SRC){codeOnly("파일을 불러오지 않아서 코드로 드려요. index.html에서 <b>logs:[</b> 를 찾아, 그 바로 아래에 붙여 넣으면 돼요.");return}
   var txt=buildFile();
   try{
@@ -630,6 +690,85 @@ $("#copyBtn").onclick=function(){var t=$("#codeOut");t.focus();t.select();var ok
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(function(){toast("복사했어요")},function(){try{ok=document.execCommand("copy")}catch(e){}toast(ok?"복사했어요":"길게 눌러 복사해 주세요")})}
   else{try{ok=document.execCommand("copy")}catch(e){}toast(ok?"복사했어요":"길게 눌러 복사해 주세요")}};
 
+/* ---------- 깃허브 연결 ---------- */
+var GHK="bf-log-editor-gh",GH={};
+function ghGet(){try{return JSON.parse(localStorage.getItem(GHK)||"null")}catch(e){return null}}
+function ghPut(o){try{localStorage.setItem(GHK,JSON.stringify(o));return true}catch(e){return false}}
+function b64e(u8){var s="",C=0x8000;for(var i=0;i<u8.length;i+=C)s+=String.fromCharCode.apply(null,u8.subarray(i,i+C));return btoa(s)}
+function b64d(t){var b=atob(t),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+var SUB=window.crypto&&crypto.subtle&&window.isSecureContext;
+function rnd(n){var u=new Uint8Array(n);crypto.getRandomValues(u);return u}
+function hsh(str,seed){var h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(var i=0;i<str.length;i++){var c=str.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (h2>>>0).toString(16)+(h1>>>0).toString(16)}
+function stream(pw,salt,n){var out=new Uint8Array(n),k="",i=0,j=0;while(i<n){k=hsh(pw+"|"+salt+"|"+(j++),j);for(var q=0;q<k.length&&i<n;q+=2)out[i++]=parseInt(k.substr(q,2),16)}return out}
+function lockTok(pw,tok){
+  var salt=b64e(rnd(16));
+  if(SUB){var iv=rnd(12);return crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]).then(function(k){return crypto.subtle.deriveKey({name:"PBKDF2",salt:b64d(salt),iterations:150000,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["encrypt"])}).then(function(key){return crypto.subtle.encrypt({name:"AES-GCM",iv:iv},key,new TextEncoder().encode(tok))}).then(function(ct){return {m:"aes",salt:salt,iv:b64e(iv),ct:b64e(new Uint8Array(ct))}})}
+  var t=new TextEncoder().encode(tok),ks=stream(pw,salt,t.length),o=new Uint8Array(t.length);for(var i=0;i<t.length;i++)o[i]=t[i]^ks[i];
+  return Promise.resolve({m:"x",salt:salt,ct:b64e(o),v:hsh(pw+salt+"v",7)});
+}
+function openTok(pw,c){
+  if(c.m==="aes"){if(!SUB)return Promise.reject("https");return crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]).then(function(k){return crypto.subtle.deriveKey({name:"PBKDF2",salt:b64d(c.salt),iterations:150000,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["decrypt"])}).then(function(key){return crypto.subtle.decrypt({name:"AES-GCM",iv:b64d(c.iv)},key,b64d(c.ct))}).then(function(b){return new TextDecoder().decode(b)},function(){throw "pw"})}
+  if(hsh(pw+c.salt+"v",7)!==c.v)return Promise.reject("pw");
+  var t=b64d(c.ct),ks=stream(pw,c.salt,t.length),o=new Uint8Array(t.length);for(var i=0;i<t.length;i++)o[i]=t[i]^ks[i];
+  return Promise.resolve(new TextDecoder().decode(o));
+}
+function ghUrl(){return "https://api.github.com/repos/"+GH.repo.split("/").map(encodeURIComponent).join("/")+"/contents/"+GH.path.split("/").map(encodeURIComponent).join("/")}
+function ghH(acc){return {"Authorization":"Bearer "+GH.token,"Accept":acc,"X-GitHub-Api-Version":"2022-11-28"}}
+function ghErr(r){return r.json().catch(function(){return {}}).then(function(j){var m=j&&j.message||"";
+  if(r.status===401)throw "토큰이 맞지 않거나 기간이 끝났어요. '다시 설정하기'로 새 토큰을 넣어 주세요.";
+  if(r.status===403)throw "토큰에 쓰기 권한이 없어요. Contents를 Read and write로 해 주세요.";
+  if(r.status===404)throw "저장소나 파일 경로를 찾지 못했어요. 저장소 이름과 경로, 토큰이 고른 저장소를 확인해 주세요.";
+  if(r.status===409||r.status===422)throw "그사이 깃허브 파일이 바뀌었어요. '다시 불러오기' 후 저장해 주세요.";
+  throw "깃허브 오류 ("+r.status+") "+m})}
+function ghState(){
+  var c=ghGet(),on=!!(GH.token&&GH.sha);
+  $("#ghState").textContent=on?"연결됨":(c?"잠김":"연결 안 됨");$("#ghState").classList.toggle("on",on);
+  $("#ghSetup").hidden=!!(on||c);$("#ghLock").hidden=!(c&&!on);$("#ghOn").hidden=!on;
+  if(on)$("#ghInfo").innerHTML="<b>"+esc(GH.repo)+"</b> · "+esc(GH.path)+" ("+esc(GH.branch)+")<br>로그 "+LOGS.length+"개를 불러왔어요. 고친 다음 아래 <b>깃허브에 저장</b>을 누르면 1~2분 뒤 홈페이지에 반영돼요.";
+  $("#dlBtn").textContent=on?"깃허브에 저장":"index.html 받기";
+}
+function ghLoad(){
+  toast("깃허브에서 불러오는 중…");
+  var u=ghUrl()+"?ref="+encodeURIComponent(GH.branch);
+  return fetch(u,{headers:ghH("application/vnd.github.object+json"),cache:"no-store"}).then(function(r){if(!r.ok)return ghErr(r);return r.json()}).then(function(j){
+    GH.sha=j.sha;
+    return fetch(u,{headers:ghH("application/vnd.github.raw+json"),cache:"no-store"}).then(function(r){if(!r.ok)return ghErr(r);return r.text()});
+  }).then(function(t){EDIT=-1;loadText(t,GH.path);ghState();toast("깃허브에서 로그 "+LOGS.length+"개를 불러왔어요")});
+}
+function ghFail(e){GH.sha=GH.sha||null;ghState();var m=typeof e==="string"?e:"인터넷 연결이나 저장소 정보를 확인해 주세요.";toast("연결 실패");$("#fileHint").textContent=m;alertBox(m)}
+function alertBox(m){$("#codeMsg").textContent=m;$("#codeOut").style.display="none";$("#copyBtn").style.display="none";$("#mCode h3").textContent="알림";$("#mCode").classList.add("open")}
+$("#ghConnect").onclick=function(){
+  var repo=$("#ghRepo").value.trim().replace(/^https?:\/\/github\.com\//,"").replace(/\.git$/,"").replace(/\/+$/,""),path=$("#ghPath").value.trim().replace(/^\/+/,"")||"index.html",br=$("#ghBranch").value.trim()||"main",tok=$("#ghTok").value.trim(),pw=$("#ghNewPw").value;
+  if(!/^[^\/\s]+\/[^\/\s]+$/.test(repo)){toast("저장소는 아이디/저장소이름 으로 적어 주세요");return}
+  if(tok.length<20){toast("토큰을 붙여 넣어 주세요");return}
+  if(pw.length<4){toast("관리 비밀번호를 4자 이상 정해 주세요");return}
+  GH={repo:repo,path:path,branch:br,token:tok,sha:null};
+  ghLoad().then(function(){return lockTok(pw,tok)}).then(function(c){c.repo=repo;c.path=path;c.branch=br;ghPut(c);$("#ghTok").value="";$("#ghNewPw").value="";ghState()}).catch(ghFail);
+};
+$("#ghOpen").onclick=function(){
+  var c=ghGet(),pw=$("#ghPw").value;if(!c)return;
+  openTok(pw,c).then(function(tok){GH={repo:c.repo,path:c.path,branch:c.branch,token:tok,sha:null};$("#ghPw").value="";return ghLoad()}).catch(function(e){if(e==="pw"){toast("비밀번호가 달라요");$("#ghPw").select();return}if(e==="https"){ghFail("이 주소에서는 잠금을 풀 수 없어요. 처음 설정한 주소(https)로 열어 주세요.");return}ghFail(e)});
+};
+$("#ghPw").onkeydown=function(e){if(e.key==="Enter")$("#ghOpen").click()};
+$("#ghReset").onclick=function(){try{localStorage.removeItem(GHK)}catch(e){}GH={};ghState();toast("설정을 지웠어요. 다시 적어 주세요")};
+$("#ghLockBtn").onclick=function(){GH={};ghState();toast("잠갔어요")};
+$("#ghReload").onclick=function(){ghLoad().catch(ghFail)};
+function ghAskPush(){
+  if(formDirty()&&!saveForm(true))return;
+  var l=EDIT>-1?LOGS[EDIT]:null;
+  $("#pushMsg").innerHTML="<b>"+esc(GH.repo)+"</b>의 "+esc(GH.path)+"에 로그 "+LOGS.length+"개로 저장해요."+(l?"<br>지금 고친 로그: #"+esc(l.no)+" "+esc(l.title):"")+"<br>저장하고 1~2분 뒤 홈페이지에 반영돼요.";
+  $("#pushNote").value=l?"로그 #"+l.no+" "+l.title:"";
+  $("#mPush").classList.add("open");
+}
+$("#pushOk").onclick=function(){
+  var b=this;b.disabled=true;b.textContent="저장 중…";
+  var txt=buildFile(),note=$("#pushNote").value.trim()||"로그 수정";
+  fetch(ghUrl(),{method:"PUT",headers:Object.assign(ghH("application/vnd.github+json"),{"Content-Type":"application/json"}),body:JSON.stringify({message:note+" (로그 편집기)",content:b64e(new TextEncoder().encode(txt)),sha:GH.sha,branch:GH.branch})})
+  .then(function(r){if(!r.ok)return ghErr(r);return r.json()}).then(function(j){
+    GH.sha=j.content&&j.content.sha||GH.sha;SRC=txt;$("#mPush").classList.remove("open");
+    $("#fileInfo").innerHTML=esc(GH.path)+"<br>로그 "+LOGS.length+"개 · 저장됨";toast("저장했어요! 1~2분 뒤 홈페이지에 반영돼요");
+  }).catch(function(e){$("#mPush").classList.remove("open");ghFail(e)}).then(function(){b.disabled=false;b.textContent="저장하기"});
+};
 /* 로그를 이미지로 저장 (긴 로그는 여러 장으로 나눔) */
 var H2C_SRC=["https://cdn.jsdelivr.net/npm/html2canvas-pro@1.5.8/dist/html2canvas-pro.min.js","https://unpkg.com/html2canvas-pro@1.5.8/dist/html2canvas-pro.min.js"];
 function loadH2C(){return new Promise(function(ok,no){if(window.html2canvas)return ok();var i=0;(function next(){if(i>=H2C_SRC.length)return no();var sc=document.createElement("script");sc.src=H2C_SRC[i++];sc.onload=ok;sc.onerror=function(){sc.remove();next()};document.head.appendChild(sc)})()})}
@@ -676,6 +815,7 @@ $("#capModal").onclick=function(e){if(e.target===this)capClose()};
 
 /* ---------- 시작 ---------- */
 renderTools();restore();renderSpk();preview();
+(function(){var c=ghGet();if(!c&&/\.github\.io$/.test(location.hostname)){var own=location.hostname.split(".")[0],seg=location.pathname.split("/").filter(Boolean);$("#ghRepo").value=own+"/"+(seg.length>1?seg[0]:own+".github.io")}ghState()})();
 }
 </script>
 </body>
