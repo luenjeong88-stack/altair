@@ -156,19 +156,19 @@
 .ch-body .cl-sys2,.ch-body .cl-loc{border:1.5px solid var(--ink);font-weight:800}
 .ch-body .cl-narr,.ch-body .cl-voice{text-align:justify;text-justify:inter-character;word-break:normal;overflow-wrap:anywhere;line-break:strict}
 #capStage{position:fixed;left:-10000px;top:0;width:420px;pointer-events:none}
-.cap{width:420px;background:#fff;padding:22px 18px 16px}
-.cap .v-head{margin:0 5px 16px 0}
-.cap .cap-h2{display:flex;align-items:center;gap:6px;margin:0 0 12px;font-size:12px;font-weight:900;color:var(--pink-d)}
-.cap .cap-h2 b{color:var(--ink);font-size:14px;letter-spacing:-.04em}
-.cap .win{margin:0 5px 0 0}
-.cap .ch-body{min-height:0}
-.cap .cap-pg{display:flex;align-items:center;gap:8px;margin:10px 0 4px;font-size:11px;font-weight:900;color:var(--pink-d)}
-.cap .cap-pg:before,.cap .cap-pg:after{content:"";flex:1;height:1.5px;background:var(--pink)}
-.cap .cap-more{text-align:center;font-size:11px;font-weight:800;color:var(--sub);margin:6px 0 0}
-.cap .cap-f{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:10.5px;font-weight:800;color:var(--sub)}
-.cap .spk{display:none}
-.cap .win-bar>span:first-child:before{content:"✦";color:var(--pink);margin-right:5px;font-size:11px}
-.cap .cap-f b{color:var(--ink);font-family:var(--f-eng);letter-spacing:.02em}
+.capimg{width:420px;background:#fff;padding:22px 18px 16px}
+.capimg .v-head{margin:0 5px 16px 0}
+.capimg .cap-h2{display:flex;align-items:center;gap:6px;margin:0 0 12px;font-size:12px;font-weight:900;color:var(--pink-d)}
+.capimg .cap-h2 b{color:var(--ink);font-size:14px;letter-spacing:-.04em}
+.capimg .win{margin:0 5px 0 0}
+.capimg .ch-body{min-height:0}
+.capimg .cap-pg{display:flex;align-items:center;gap:8px;margin:10px 0 4px;font-size:11px;font-weight:900;color:var(--pink-d)}
+.capimg .cap-pg:before,.capimg .cap-pg:after{content:"";flex:1;height:1.5px;background:var(--pink)}
+.capimg .cap-more{text-align:center;font-size:11px;font-weight:800;color:var(--sub);margin:6px 0 0}
+.capimg .cap-f{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:10.5px;font-weight:800;color:var(--sub)}
+.capimg .spk{display:none}
+.capimg .win-bar>span:first-child:before{content:"✦";color:var(--pink);margin-right:5px;font-size:11px}
+.capimg .cap-f b{color:var(--ink);font-family:var(--f-eng);letter-spacing:.02em}
 #capModal{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 #capModal.open{display:flex}
 .cm-box{width:min(100%,440px);max-height:88vh;display:flex;flex-direction:column;background:#fff;border:var(--b);border-radius:20px;box-shadow:var(--sh);overflow:hidden}
@@ -783,7 +783,7 @@ function capLog(){
     var tmp=document.createElement("div");tmp.innerHTML=parseLines(t,PG.length>1?"":l.time,l.mode).html;
     Array.prototype.forEach.call(tmp.children,function(c){parts.push(c.outerHTML)})});
   /* 1) 줄마다 높이 재기 */
-  stage.innerHTML='<div class="cap"><div class="win chat'+(real?' real-log':'')+'">'+bar("")+'<div class="ch-body" id="capMeasure">'+parts.join("")+'</div></div></div>';
+  stage.innerHTML='<div class="capimg"><div class="win chat'+(real?' real-log':'')+'">'+bar("")+'<div class="ch-body" id="capMeasure">'+parts.join("")+'</div></div></div>';
   var kids=$("#capMeasure").children,H=[];
   for(var i=0;i<kids.length;i++){var a=kids[i].getBoundingClientRect().top,b=i<kids.length-1?kids[i+1].getBoundingClientRect().top:kids[i].getBoundingClientRect().bottom+5;H.push(b-a)}
   /* 2) 한 장에 약 1900px씩 나누기 */
@@ -791,12 +791,12 @@ function capLog(){
   parts.forEach(function(p,i){if(h+H[i]>MAX&&chunks[chunks.length-1].length){chunks.push([]);h=0}chunks[chunks.length-1].push(p);h+=H[i]});
   var N=chunks.length,head='<div class="v-head"><div class="no">LOG #'+esc(l.no)+lm(l)+'</div><h2>'+esc(l.title)+'</h2><div class="meta">'+(l.date?'<span>'+esc(l.date)+'</span>':'')+(l.tags||[]).map(function(t){return '<em>#'+esc(t)+'</em>'}).join("")+'</div></div>';
   var html=chunks.map(function(c,k){
-    return '<div class="cap">'+(k===0?head:'<p class="cap-h2">LOG #'+esc(l.no)+' <b>'+esc(l.title)+'</b></p>')+
+    return '<div class="capimg">'+(k===0?head:'<p class="cap-h2">LOG #'+esc(l.no)+' <b>'+esc(l.title)+'</b></p>')+
       '<div class="win chat'+(real?' real-log':'')+'">'+bar(real?'오프라인':'채팅')+'<div class="ch-body">'+c.join("")+'</div></div>'+
       (k<N-1?'<p class="cap-more">다음 이미지에 이어져요 ('+(k+1)+' / '+N+')</p>':'')+
       '<div class="cap-f"><span>'+esc(DATA.m.name+" × "+DATA.u.name)+'</span><span><b>BLUE FAIRY</b>'+(N>1?' · '+(k+1)+'/'+N:'')+'</span></div></div>'});
   stage.innerHTML=html.join("");
-  var boxes=stage.querySelectorAll(".cap"),out=[],k=0;
+  var boxes=stage.querySelectorAll(".capimg"),out=[],k=0;
   function one(){
     if(k>=boxes.length){stage.innerHTML="";$("#cmMsg").innerHTML=N>1?'로그가 길어서 <b>'+N+'장</b>으로 나눴어요. 사진을 길게 눌러 사진 앱에 저장하거나, 저장 버튼을 눌러 주세요.':'사진을 길게 눌러 사진 앱에 저장하거나, 저장 버튼을 눌러 주세요.';return}
     $("#cmMsg").textContent="이미지 만드는 중… ("+(k+1)+" / "+N+")";
@@ -810,8 +810,6 @@ function capLog(){
   loadH2C().then(function(){return document.fonts&&document.fonts.ready}).then(one).catch(function(){stage.innerHTML="";$("#cmMsg").textContent="이미지 도구를 불러오지 못했어요. 인터넷 연결을 확인해 주세요."});
 }
 $("#capBtn").onclick=capLog;
-$("#cmClose").onclick=capClose;
-$("#capModal").onclick=function(e){if(e.target===this)capClose()};
 
 /* ---------- 시작 ---------- */
 renderTools();restore();renderSpk();preview();
