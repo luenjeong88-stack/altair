@@ -1678,12 +1678,12 @@ var DATA = {
   /*@LOGS-END*/ ],
 
   /* 일러스트 보관함  {src:"이미지", title:"제목", by:"", no:"00"(번호 직접), wide:true(가로 한 줄), ratio:"3/4"(칸 비율), zoom:false(확대 안 함)} */
-  assets:[
-    {src:"", title:"우정뭐", by:"", no:"00"},
-    {src:"", title:"토끼말랭이", by:"", no:"00"},
+  assets:[ /*@ASSETS-START*/
+    {src:"img/ill-1798865895979-1.jpg", title:"selfie", by:"", no:"01"},
+    {src:"img/ill-1798865898656-2.jpg", title:"나에게만 다정한", by:"", no:"02"},
     {src:"", title:"일러스트", by:""},
     {src:"", title:"일러스트", by:""}
-  ]
+  /*@ASSETS-END*/ ]
 };
 (DATA.logs||[]).forEach(function(l){l.tags=(l.tags||[]).map(function(t){return String(t).replace(/^[#＃]+/,"").trim()}).filter(Boolean)});
 /* ===================== 아래는 건드리지 않아도 됩니다 ===================== */
