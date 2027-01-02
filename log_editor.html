@@ -324,6 +324,17 @@ details.vic summary small{font-size:11px;font-weight:800;color:var(--sub);margin
 .capimg.sh.r45 .win-bar{flex:none}
 .capimg.sh.r45 .ch-body{flex:1;min-height:0;overflow:hidden}
 .capimg.sh.r45 .cap-more,.capimg.sh.r45 .cap-f{flex:none}
+.ill{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid var(--hair)}
+.ill .th{width:72px;height:72px;border:1.5px solid var(--ink);border-radius:12px;overflow:hidden;background:var(--pink-ll);display:grid;place-items:center;font-size:10px;font-weight:900;color:#B4B0BB;text-align:center;line-height:1.3}
+.ill .th img{width:100%;height:100%;object-fit:cover}
+.ill .fl{display:grid;grid-template-columns:56px minmax(0,1fr);gap:6px}
+.ill .fl input{height:34px;border:1.5px solid var(--ink);border-radius:9px;padding:0 9px;font-size:16px;outline:none;background:#fff}
+.ill .fl input.by{grid-column:1/-1}
+.ill .op{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.ill .op button{height:28px;padding:0 9px;border:1.5px solid var(--ink);border-radius:9px;font-size:11.5px;font-weight:800;background:#fff}
+.ill .op button.on{background:var(--ink);color:#fff}
+.ill .op button.x{color:var(--pink-d)}
+.ill .new{display:inline-block;margin-left:4px;font-size:10px;font-weight:900;color:#fff;background:var(--pink);border-radius:5px;padding:0 5px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -424,6 +435,14 @@ details.vic summary small{font-size:11px;font-weight:800;color:var(--sub);margin
     <p class="hint" style="margin:6px 0 10px">9:16은 1080×1920 크기로, 길면 알아서 여러 장으로 나눠요. 장 나누기(===)를 쓰면 장마다 새 카드로 시작해요.</p>
     <div class="pv-wrap" id="pv"></div>
   </section>
+
+  <section class="card" id="illCard">
+    <h2><b>4</b>일러스트<span class="ghs" id="illState">불러온 파일 없음</span></h2>
+    <p class="hint" style="margin:0 0 10px">홈페이지 일러스트 칸이에요. 사진을 넣고 제목을 적은 다음 아래 <b>깃허브에 저장</b>을 누르면 같이 올라가요. 로그와 한 번에 저장돼요.</p>
+    <div id="illList"><p class="empty">홈페이지 파일을 불러오면 일러스트 칸이 여기에 떠요.</p></div>
+    <div class="row" style="margin-top:10px"><label class="btn sm pk" for="illAdd">+ 일러스트 추가</label><input type="file" id="illAdd" accept="image/*" multiple><input type="file" id="illRep" accept="image/*"></div>
+    <p class="hint">사진은 긴 쪽 1600px로 줄여서 올려요. 번호를 비우면 01, 02…로 자동으로 붙어요.</p>
+  </section>
 </div>
 
 <div class="dock"><div class="row">
@@ -523,7 +542,14 @@ function findRegion(s){
   var close=s.lastIndexOf("]",as);return close>open?{open:open,close:close}:null;
 }
 function findIcons(s){var a=s.indexOf("/*@ICONS-START*/"),b=s.indexOf("/*@ICONS-END*/");if(a<0||b<a)return null;return {open:s.lastIndexOf("{",a)+1,close:s.indexOf("}",b)}}
-var ICON_OK=false;
+var ICON_OK=false,ASSETS=null;
+function findAssets(s){
+  var a=s.indexOf("/*@ASSETS-START*/"),b=s.indexOf("/*@ASSETS-END*/");
+  if(a>-1&&b>a)return {open:s.lastIndexOf("[",a)+1,close:s.indexOf("]",b),marked:true};
+  var m=/\n(\s*)assets\s*:\s*\[/.exec(s);if(!m)return null;
+  var open=m.index+m[0].length,close=s.indexOf("\n"+m[1]+"]",open);if(close<0)return null;
+  return {open:open,close:close+1+m[1].length,marked:false};
+}
 function grab(re,s){var m=re.exec(s);return m?m[1]:""}
 function loadText(s,name){
   var r=findRegion(s);if(!r){toast("로그 목록을 찾지 못했어요");return}
@@ -533,6 +559,8 @@ function loadText(s,name){
   SRC=s;FNAME=name||"index.html";
   var ir=findIcons(s);DATA.voiceIcons={};if(ir){try{DATA.voiceIcons=new Function("return {"+s.slice(ir.open,ir.close).replace(/\/\*@ICONS-(START|END)\*\//g,"")+"}")()||{}}catch(e){DATA.voiceIcons={}}}
   ICON_OK=!!ir;
+  var ar=findAssets(s);ASSETS=null;if(ar){try{ASSETS=(new Function("return ["+s.slice(ar.open,ar.close).replace(/\/\*@ASSETS-(START|END)\*\//g,"")+"]")()||[]).map(function(a){return Object.assign({},a)})}catch(e){ASSETS=null}}
+  renderIll();
   DATA.m.name=grab(/\n\s*m\s*:\s*\{\s*name\s*:\s*"([^"]*)"/,s)||DATA.m.name;
   DATA.u.name=grab(/\n\s*u\s*:\s*\{\s*name\s*:\s*"([^"]*)"/,s)||DATA.u.name;
   var mi=s.search(/\n\s*m\s*:\s*\{/),ui=s.search(/\n\s*u\s*:\s*\{/);
@@ -720,6 +748,50 @@ $("#vicFile").onchange=function(){var f=this.files[0];this.value="";if(!f||!vicT
     im.onerror=function(){toast("사진을 읽지 못했어요")};im.src=rd.result};rd.readAsDataURL(f)};
 function iconChanged(msg){renderVic();preview();toast(msg+(SRC?" · 저장해야 홈페이지에 반영돼요":""));if(SRC)$("#fileInfo").innerHTML=esc(FNAME)+"<br>로그 "+LOGS.length+"개 · 저장 전"}
 
+/* ---------- 일러스트 ---------- */
+function serA(a){
+  var f=["src:"+J(a.pend?(a.pend.path||a.pend.data):(a.src||"")),"title:"+J(a.title||""),"by:"+J(a.by||"")];
+  if(a.no)f.push("no:"+J(a.no));if(a.wide)f.push("wide:true");if(a.ratio)f.push("ratio:"+J(a.ratio));if(a.zoom===false)f.push("zoom:false");
+  return "    {"+f.join(", ")+"}";
+}
+function illDirty(msg){renderIll();if(msg)toast(msg+(SRC?" · 저장해야 홈페이지에 반영돼요":""));if(SRC)$("#fileInfo").innerHTML=esc(FNAME)+"<br>로그 "+LOGS.length+"개 · 저장 전"}
+function autoNo(i){var k=0;for(var j=0;j<=i;j++){if(!ASSETS[j].no)k++}return ("0"+k).slice(-2)}
+function renderIll(){
+  if(!ASSETS){$("#illState").textContent=SRC?"이 파일엔 일러스트 칸이 없어요":"불러온 파일 없음";$("#illList").innerHTML='<p class="empty">'+(SRC?"새 버전을 적용하면 일러스트를 고칠 수 있어요.":"홈페이지 파일을 불러오면 일러스트 칸이 여기에 떠요.")+'</p>';return}
+  var nw=ASSETS.filter(function(a){return a.pend}).length;
+  $("#illState").textContent=ASSETS.length+"칸"+(nw?" · 새 사진 "+nw:"");
+  if(!ASSETS.length){$("#illList").innerHTML='<p class="empty">일러스트가 없어요. 아래 버튼으로 추가해 보세요.</p>';return}
+  $("#illList").innerHTML=ASSETS.map(function(a,i){
+    var src=a.pend?a.pend.data:(a.thumb||a.src);
+    return '<div class="ill" data-i="'+i+'"><div class="th">'+(src?'<img src="'+esc(src)+'" alt="">':'사진<br>없음')+'</div><div>'+
+      '<div class="fl"><input class="no" value="'+esc(a.no||"")+'" placeholder="'+autoNo(i)+'" aria-label="번호"><input class="tt" value="'+esc(a.title||"")+'" placeholder="제목" aria-label="제목"><input class="by" value="'+esc(a.by||"")+'" placeholder="그린 사람 (선택)" aria-label="그린 사람"></div>'+
+      '<div class="op"><button data-a="rep">'+(src?'사진 바꾸기':'사진 넣기')+'</button><button data-a="zoom" class="'+(a.zoom===false?'':'on')+'">눌러서 크게</button><button data-a="wide" class="'+(a.wide?'on':'')+'">가로 한 줄</button><button data-a="ratio" class="'+(a.ratio?'on':'')+'">원본 비율</button><button data-a="up">↑</button><button data-a="dn">↓</button><button data-a="del" class="x">삭제</button>'+(a.pend?'<span class="new">NEW</span>':'')+'</div>'+
+      '</div></div>';
+  }).join("");
+}
+function readImg(f){return new Promise(function(ok,no){var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){var M=1600,w=im.width,h=im.height,k=Math.min(1,M/Math.max(w,h)),W=Math.round(w*k),H=Math.round(h*k),c=document.createElement("canvas");c.width=W;c.height=H;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,H);x.drawImage(im,0,0,W,H);ok({data:c.toDataURL("image/jpeg",.86),w:W,h:H})};im.onerror=no;im.src=rd.result};rd.onerror=no;rd.readAsDataURL(f)})}
+var illTarget=-1,delArmI=-1;
+$("#illList").addEventListener("input",function(e){var r=e.target.closest(".ill");if(!r||!ASSETS)return;var a=ASSETS[+r.getAttribute("data-i")];
+  if(e.target.classList.contains("no"))a.no=e.target.value.trim();if(e.target.classList.contains("tt"))a.title=e.target.value;if(e.target.classList.contains("by"))a.by=e.target.value;
+  if(SRC)$("#fileInfo").innerHTML=esc(FNAME)+"<br>로그 "+LOGS.length+"개 · 저장 전"});
+$("#illList").onclick=function(e){var b=e.target.closest("button");if(!b||!ASSETS)return;var i=+b.closest(".ill").getAttribute("data-i"),a=ASSETS[i],k=b.getAttribute("data-a");
+  if(k==="rep"){illTarget=i;$("#illRep").click();return}
+  if(k==="zoom"){if(a.zoom===false)delete a.zoom;else a.zoom=false}
+  if(k==="wide")a.wide=!a.wide;
+  if(k==="ratio"){if(a.ratio){delete a.ratio;illDirty("기본 칸 모양으로 돌렸어요");return}
+    var src=a.pend?a.pend.data:a.src;if(!src){toast("사진을 먼저 넣어 주세요");return}
+    if(a.pend){a.ratio=a.pend.w+"/"+a.pend.h;illDirty("원본 비율로 보여요");return}
+    var im=new Image();im.onload=function(){a.ratio=im.naturalWidth+"/"+im.naturalHeight;illDirty("원본 비율로 보여요")};im.onerror=function(){toast("사진 크기를 읽지 못했어요")};im.src=src;return}
+  if(k==="up"&&i>0){ASSETS.splice(i-1,0,ASSETS.splice(i,1)[0])}
+  if(k==="dn"&&i<ASSETS.length-1){ASSETS.splice(i+1,0,ASSETS.splice(i,1)[0])}
+  if(k==="del"){if(delArmI!==i){delArmI=i;b.textContent="한 번 더";setTimeout(function(){if(delArmI===i){delArmI=-1;renderIll()}},2500);return}delArmI=-1;ASSETS.splice(i,1);illDirty("일러스트 칸을 지웠어요");return}
+  illDirty()};
+$("#illRep").onchange=function(){var f=this.files[0];this.value="";if(!f||illTarget<0||!ASSETS)return;var i=illTarget;
+  readImg(f).then(function(r){var a=ASSETS[i];a.pend=r;if(a.ratio)a.ratio=r.w+"/"+r.h;illDirty("사진을 넣었어요")},function(){toast("사진을 읽지 못했어요")})};
+$("#illAdd").onchange=function(){var fs=Array.prototype.slice.call(this.files);this.value="";if(!fs.length)return;
+  if(!ASSETS){toast("먼저 홈페이지 파일(깃허브)을 불러와 주세요");return}
+  Promise.all(fs.map(readImg)).then(function(rs){rs.forEach(function(r){ASSETS.push({src:"",title:"",by:"",pend:r})});illDirty(rs.length+"개를 추가했어요. 제목을 적어 주세요")},function(){toast("사진을 읽지 못했어요")})};
+
 /* ---------- 미리보기 ---------- */
 var pvT=null;
 function preview(){
@@ -756,6 +828,7 @@ function buildFile(){
   var ir=findIcons(out);
   if(ir){var ks=Object.keys(DATA.voiceIcons||{});out=out.slice(0,ir.open)+" /*@ICONS-START*/\n"+ks.map(function(k){return "    "+JSON.stringify(k)+":"+JSON.stringify(DATA.voiceIcons[k])}).join(",\n")+(ks.length?"\n":"")+"  /*@ICONS-END*/ "+out.slice(ir.close)}
   else if(Object.keys(DATA.voiceIcons||{}).length)toast("이 파일은 아이콘 저장을 못 해요. 새 버전을 적용해 주세요");
+  if(ASSETS){var aR=findAssets(out);if(aR){out=out.slice(0,aR.open)+" /*@ASSETS-START*/\n"+ASSETS.map(serA).join(",\n")+(ASSETS.length?"\n":"")+"  /*@ASSETS-END*/ "+out.slice(aR.close)}}
   return out;
 }
 function codeOnly(msg){
@@ -869,16 +942,28 @@ $("#ghReload").onclick=function(){ghLoad().catch(ghFail)};
 function ghAskPush(){
   if(formDirty()&&!saveForm(true))return;
   var l=EDIT>-1?LOGS[EDIT]:null;
-  $("#pushMsg").innerHTML="<b>"+esc(GH.repo)+"</b>의 "+esc(GH.path)+"에 로그 "+LOGS.length+"개로 저장해요."+(l?"<br>지금 고친 로그: #"+esc(l.no)+" "+esc(l.title):"")+"<br>저장하고 1~2분 뒤 홈페이지에 반영돼요.";
+  var nw=(ASSETS||[]).filter(function(a){return a.pend}).length;
+  $("#pushMsg").innerHTML="<b>"+esc(GH.repo)+"</b>의 "+esc(GH.path)+"에 로그 "+LOGS.length+"개"+(ASSETS?", 일러스트 "+ASSETS.length+"칸":"")+"으로 저장해요."+(nw?"<br>새 사진 "+nw+"장은 저장소 img 폴더에 같이 올라가요.":"")+(l?"<br>지금 고친 로그: #"+esc(l.no)+" "+esc(l.title):"")+"<br>저장하고 1~2분 뒤 홈페이지에 반영돼요.";
   $("#pushNote").value=l?"로그 #"+l.no+" "+l.title:"";
   $("#mPush").classList.add("open");
 }
+function ghPutFile(path,b64,msg){
+  var u="https://api.github.com/repos/"+GH.repo.split("/").map(encodeURIComponent).join("/")+"/contents/"+path.split("/").map(encodeURIComponent).join("/");
+  return fetch(u,{method:"PUT",headers:Object.assign(ghH("application/vnd.github+json"),{"Content-Type":"application/json"}),body:JSON.stringify({message:msg,content:b64,branch:GH.branch})}).then(function(r){if(!r.ok)return ghErr(r);return r.json()});
+}
+function uploadPending(btn){
+  var list=(ASSETS||[]).filter(function(a){return a.pend&&!a.pend.path}),dir=GH.path.indexOf("/")>-1?GH.path.replace(/[^\/]*$/,""):"",n=0;
+  return list.reduce(function(p,a){return p.then(function(){n++;btn.textContent="사진 올리는 중 "+n+"/"+list.length;
+    var name="img/ill-"+Date.now()+"-"+n+".jpg";
+    return ghPutFile(dir+name,a.pend.data.split(",")[1],"일러스트 추가 (로그 편집기)").then(function(){a.pend.path=name})})},Promise.resolve());
+}
 $("#pushOk").onclick=function(){
   var b=this;b.disabled=true;b.textContent="저장 중…";
-  var txt=buildFile(),note=$("#pushNote").value.trim()||"로그 수정";
-  fetch(ghUrl(),{method:"PUT",headers:Object.assign(ghH("application/vnd.github+json"),{"Content-Type":"application/json"}),body:JSON.stringify({message:note+" (로그 편집기)",content:b64e(new TextEncoder().encode(txt)),sha:GH.sha,branch:GH.branch})})
+  var note=$("#pushNote").value.trim()||"로그 수정",txt;
+  uploadPending(b).then(function(){b.textContent="저장 중…";txt=buildFile();return fetch(ghUrl(),{method:"PUT",headers:Object.assign(ghH("application/vnd.github+json"),{"Content-Type":"application/json"}),body:JSON.stringify({message:note+" (로그 편집기)",content:b64e(new TextEncoder().encode(txt)),sha:GH.sha,branch:GH.branch})})})
   .then(function(r){if(!r.ok)return ghErr(r);return r.json()}).then(function(j){
     GH.sha=j.content&&j.content.sha||GH.sha;SRC=txt;$("#mPush").classList.remove("open");
+    (ASSETS||[]).forEach(function(a){if(a.pend&&a.pend.path){a.src=a.pend.path;a.thumb=a.pend.data;delete a.pend}});renderIll();
     $("#fileInfo").innerHTML=esc(GH.path)+"<br>로그 "+LOGS.length+"개 · 저장됨";toast("저장했어요! 1~2분 뒤 홈페이지에 반영돼요");
   }).catch(function(e){$("#mPush").classList.remove("open");ghFail(e)}).then(function(){b.disabled=false;b.textContent="저장하기"});
 };
@@ -968,7 +1053,7 @@ $("#cmClose").onclick=capClose;
 $("#capModal").onclick=function(e){if(e.target===this)capClose()};
 
 /* ---------- 시작 ---------- */
-renderTools();restore();renderSpk();renderVic();preview();
+renderTools();restore();renderSpk();renderVic();renderIll();preview();
 /*@GH-START*/(function(){
   var note=document.createElement("p");note.className="hint";note.id="ghDiag";
   note.textContent="이 기기 주소: "+location.protocol+"//"+location.host+" · 설정 저장 "+(lsOK()?"가능":"막힘 (브라우저 설정 확인)");
