@@ -719,6 +719,16 @@ footer .logo b{color:var(--ink)}
 /* 로그 지문: 좌우맞춤, 빈틈없이 */
 .ch-body .cl-narr,.ch-body .cl-voice{text-align:justify;text-justify:inter-character;word-break:normal;overflow-wrap:anywhere;line-break:strict}
 .quote p{word-break:keep-all}
+/* 로그 목록 페이지 넘기기 */
+.lpager{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:18px}
+.lp-row{display:flex;align-items:center;gap:6px}
+.lp-row button{display:grid;place-items:center;min-width:34px;height:34px;padding:0 6px;border:var(--b);border-radius:999px;background:#fff;font-size:13px;font-weight:900;color:var(--ink);transition:transform .12s,background .15s}
+.lp-row button:active{transform:scale(.94)}
+.lp-row .lp-n.on{background:var(--ink);color:#fff;box-shadow:2px 2px 0 var(--pink)}
+.lp-row .lp-ar svg{width:13px;height:13px}
+.lp-row .lp-ar[disabled]{opacity:.25;pointer-events:none}
+.lp-dot{font-size:12px;font-weight:900;color:var(--sub);padding:0 2px}
+.lp-info{font-size:11px;font-weight:800;color:var(--sub)}
 /* 메인 디데이 */
 .dday{position:relative;margin:22px 5px 0 0;padding:14px 16px 13px;border:var(--b);border-radius:20px;background:#fff;box-shadow:var(--sh-s);text-align:center}
 .dday .spk{position:absolute}
@@ -935,6 +945,7 @@ body{overflow-x:clip}
     <div class="chips" id="chips"></div>
   </div>
   <div class="loglist" id="loglist"></div>
+  <nav class="lpager" id="lpager" aria-label="로그 페이지"></nav>
   <div class="adm-row"><a class="adm" id="admLink" href="log_editor.html"><svg viewBox="0 0 24 24" fill="none" stroke="#141218" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>로그 관리</a></div>
 </section>
 
@@ -1790,7 +1801,9 @@ function renderChips(){
   $("#chips").innerHTML=tags.map(function(t){return '<button class="'+(t===curTag?"on":"")+'" data-t="'+esc(t)+'">'+esc(t)+'</button>'}).join("");
   $$("#chips button").forEach(function(b){b.onclick=function(){curTag=b.getAttribute("data-t");renderChips();renderLogs()}});
 }
-function renderLogs(){
+var LOG_PER=5,logPage=1;   // 한 페이지에 보여 줄 로그 수
+function renderLogs(keep){
+  if(keep!==true)logPage=1;
   var q=$("#q").value.trim().toLowerCase();
   curList=DATA.logs.filter(function(l){
     var okT=curTag==="전체"||(l.tags||[]).indexOf(curTag)>-1;
@@ -1798,11 +1811,27 @@ function renderLogs(){
     return okT&&okQ;
   });
   var LH='<div class="lh"><span>NO.</span><span>TITLE</span><span></span></div>';
-  if(!curList.length){$("#loglist").innerHTML=LH+'<p class="empty-msg">'+(DATA.logs.length?'해당하는 기록이 없어요.':'아직 백업된 로그가 없어요.')+'</p>';return}
-  $("#loglist").innerHTML=LH+curList.map(function(l,i){
+  if(!curList.length){$("#loglist").innerHTML=LH+'<p class="empty-msg">'+(DATA.logs.length?'해당하는 기록이 없어요.':'아직 백업된 로그가 없어요.')+'</p>';$("#lpager").innerHTML="";return}
+  var NP=Math.max(1,Math.ceil(curList.length/LOG_PER));if(logPage>NP)logPage=NP;if(logPage<1)logPage=1;
+  var st=(logPage-1)*LOG_PER;
+  $("#loglist").innerHTML=LH+curList.slice(st,st+LOG_PER).map(function(l,j){var i=st+j;
     return '<button class="logitem" data-i="'+i+'"><span class="no">#'+esc(l.no)+'</span><span><h4>'+esc(l.title)+lmode(l)+'</h4><span class="meta">'+(l.date?'<span>'+esc(l.date)+'</span>':'')+(l.tags||[]).map(function(t){return '<em>'+esc(t)+'</em>'}).join("")+'</span></span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="#141218" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button>';
   }).join("");
   $$("#loglist .logitem").forEach(function(b){b.onclick=function(){openLog(+b.getAttribute("data-i"))}});
+  renderPager(NP,st);
+}
+function renderPager(NP,st){
+  var P=$("#lpager");
+  if(NP<2){P.innerHTML='<span class="lp-info">총 '+curList.length+'개</span>';return}
+  var nums=[],i;
+  for(i=1;i<=NP;i++){if(NP<=7||i===1||i===NP||Math.abs(i-logPage)<=1)nums.push(i);else if(nums[nums.length-1]!=="…")nums.push("…")}
+  var ar=function(d){return '<svg viewBox="0 0 24 24" fill="none" stroke="#141218" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="'+(d<0?'M15 5l-7 7 7 7':'M9 5l7 7-7 7')+'"/></svg>'};
+  P.innerHTML='<div class="lp-row"><button class="lp-ar" data-p="'+(logPage-1)+'"'+(logPage===1?' disabled':'')+' aria-label="이전 페이지">'+ar(-1)+'</button>'+
+    nums.map(function(n){return n==="…"?'<span class="lp-dot">…</span>':'<button class="lp-n'+(n===logPage?' on':'')+'" data-p="'+n+'"'+(n===logPage?' aria-current="page"':'')+'>'+n+'</button>'}).join("")+
+    '<button class="lp-ar" data-p="'+(logPage+1)+'"'+(logPage===NP?' disabled':'')+' aria-label="다음 페이지">'+ar(1)+'</button></div>'+
+    '<span class="lp-info">'+curList.length+'개 중 '+(st+1)+'–'+Math.min(st+LOG_PER,curList.length)+'</span>';
+  $$("#lpager button[data-p]").forEach(function(b){b.onclick=function(){var n=+b.getAttribute("data-p");if(n<1||n>NP||n===logPage)return;logPage=n;renderLogs(true);
+    var top=$("#loglist").getBoundingClientRect().top;if(top<70)window.scrollBy({top:top-90,behavior:"smooth"})}});
 }
 $("#q").addEventListener("input",renderLogs);
 
@@ -1907,7 +1936,8 @@ function initSlides(){
   window.addEventListener("resize",fit);
   sl.scrollLeft=0;paint();setTimeout(fit,60);
 }
-$("#vBack").onclick=function(){$("#viewer").classList.remove("open");document.body.style.overflow=""};
+$("#vBack").onclick=function(){$("#viewer").classList.remove("open");document.body.style.overflow="";
+  var pg=Math.floor(curIdx/LOG_PER)+1;if(curList.length&&pg!==logPage){logPage=pg;renderLogs(true)}};
 
 /* ---------- 에셋 ---------- */
 function assetNo(i){
